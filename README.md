@@ -125,6 +125,27 @@ Records are append-only JSONL. Memory figures come from
 Absolute paths in `e1_matrix.jsonl` were replaced with `<home>` before release; no
 measured value was altered.
 
+## Verifying this release
+
+`SHA256SUMS` covers every tracked file except itself (37 entries). From the
+repository root:
+
+```bash
+sha256sum -c SHA256SUMS          # add --quiet for only failures
+```
+
+A mismatch means a file changed after release. The archive uploaded to Zenodo
+carries its own checksum, published on the Zenodo record page; the git commit hash
+is a second, independent witness.
+
+Hashes of the files a reviewer is most likely to check:
+
+| file | SHA-256 |
+|---|---|
+| `data/sweep.jsonl` | `90e804e2925b2db50d86aed0253fa6ed60f6138680d58639db134b93ce8f7bab` |
+| `data/e1_matrix.jsonl` | `dd079ad5251387fc6a9296262574043c5c783b45ec351f9ca5398b4baeac29c8` |
+| `tritonnext2027_supplement.pdf` | `89875db3fbad75c3e70defa41e7dbb99338d930f5732823dbef7c73c4dc67959` |
+
 ## Citing
 
 See `CITATION.cff`. If you use the data, cite the Zenodo DOI (see the repository
