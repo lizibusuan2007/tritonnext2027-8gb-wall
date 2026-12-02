@@ -1,0 +1,127 @@
+{
+  "device": "NVIDIA A100-PCIE-40GB",
+  "capability": [
+    8,
+    0
+  ],
+  "probed_limit_bytes": 166912,
+  "torch": "2.10.0+cu128",
+  "triton": "3.6.0",
+  "rows": [
+    {
+      "kernel": "gemm",
+      "config": "256x64x64_s4_w4",
+      "required_bytes": 122880,
+      "predicted": "feasible",
+      "measured": "ok",
+      "match": true
+    },
+    {
+      "kernel": "gemm",
+      "config": "256x64x64_s4_w8",
+      "required_bytes": 122880,
+      "predicted": "feasible",
+      "measured": "ok",
+      "match": true
+    },
+    {
+      "kernel": "gemm",
+      "config": "256x128x64_s4_w4",
+      "required_bytes": 147456,
+      "predicted": "feasible",
+      "measured": "ok",
+      "match": true
+    },
+    {
+      "kernel": "gemm",
+      "config": "256x128x64_s4_w8",
+      "required_bytes": 147456,
+      "predicted": "feasible",
+      "measured": "ok",
+      "match": true
+    },
+    {
+      "kernel": "gemm",
+      "config": "256x256x32_s6_w8",
+      "required_bytes": 163840,
+      "predicted": "feasible",
+      "measured": "ok",
+      "match": true
+    },
+    {
+      "kernel": "gemm",
+      "config": "256x128x32_s8_w8",
+      "required_bytes": 172032,
+      "predicted": "reject",
+      "measured": "OOR",
+      "match": true
+    },
+    {
+      "kernel": "gemm",
+      "config": "256x256x64_s4_w8",
+      "required_bytes": 196608,
+      "predicted": "reject",
+      "measured": "OOR",
+      "match": true
+    },
+    {
+      "kernel": "gemm",
+      "config": "128x128x64_s8_w8",
+      "required_bytes": 229376,
+      "predicted": "reject",
+      "measured": "OOR",
+      "match": true
+    },
+    {
+      "kernel": "gemm",
+      "config": "256x128x64_s6_w8",
+      "required_bytes": 245760,
+      "predicted": "reject",
+      "measured": "OOR",
+      "match": true
+    },
+    {
+      "kernel": "gemm",
+      "config": "128x256x64_s6_w8",
+      "required_bytes": 245760,
+      "predicted": "reject",
+      "measured": "OOR",
+      "match": true
+    },
+    {
+      "kernel": "gemm",
+      "config": "256x256x64_s6_w8",
+      "required_bytes": 327680,
+      "predicted": "reject",
+      "measured": "OOR",
+      "match": true
+    },
+    {
+      "kernel": "attention",
+      "config": "128x128_s4_w8",
+      "required_bytes": 114688,
+      "predicted": "feasible",
+      "measured": "ok",
+      "match": true
+    },
+    {
+      "kernel": "attention",
+      "config": "64x128_s6_w8",
+      "required_bytes": 172032,
+      "predicted": "reject",
+      "measured": "OOR",
+      "match": true
+    },
+    {
+      "kernel": "attention",
+      "config": "128x128_s8_w8",
+      "required_bytes": 245760,
+      "predicted": "reject",
+      "measured": "OOR",
+      "match": true
+    }
+  ],
+  "matched": 14,
+  "total": 14,
+  "timestamp": "2026-12-02 17:50:19"
+}
