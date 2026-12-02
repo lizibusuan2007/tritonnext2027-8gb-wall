@@ -1,13 +1,17 @@
 cff-version: 1.2.0
 message: "If you use this artifact, please cite it as below."
 type: software
-title: "Three Walls and a Silent Cliff: What Really Limits Triton Kernels on an 8 GB Laptop GPU"
+title: "Three Walls and a Silent Cliff: An Architecture-Independent Feasibility Model for Triton Kernel Configurations"
 abstract: >-
-  A measurement study of what constrains Triton kernel work on a single 8 GB
-  consumer Blackwell laptop GPU: a byte-exactly predictable on-chip shared-memory
-  wall (42/42 out-of-resource decisions), a nominal VRAM limit that WSL2 permits
-  to be oversubscribed to 14 GiB on a 7.96 GiB device, and a silent 10-30x
-  bandwidth collapse with no error signal once free memory reaches zero.
+  Two closed forms derived from the kernel body predict Triton's shared-memory
+  requirement byte-exactly, with no fitted parameters: 42/42 rejections on
+  sm_120 (limit 101,376 B), and 14/14 held-out predictions on an A100 sm_80
+  (limit 166,912 B), where six configurations that sm_120 rejected compiled and
+  ran unchanged. The model's only device-specific input is the limit Triton
+  prints in its own error text. The artifact also documents a nominal VRAM limit
+  that WSL2 permits to be oversubscribed to 14 GiB on a 7.96 GiB device, and the
+  silent bandwidth collapse (345 to 11-33 GB/s) that follows once free memory
+  reaches zero, with no error raised.
 authors:
   - family-names: "Li"
     given-names: "Yichen"
@@ -15,13 +19,17 @@ authors:
     affiliation: "Liaoning Police College"
 version: 1.0.0
 date-released: "2026-12-02"
+doi: "10.5281/zenodo.24745888"
+repository-code: "https://github.com/lizibusuan2007/tritonnext2027-8gb-wall"
 license: MIT
 keywords:
   - Triton
   - GPU kernels
   - shared memory
+  - feasibility prediction
   - autotuning
   - Blackwell
+  - Ampere
   - WSL2
   - memory oversubscription
   - performance portability

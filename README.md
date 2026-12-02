@@ -2,7 +2,9 @@
 
 **What really limits Triton kernels on an 8 GB consumer laptop GPU.**
 
-Artifact for the TritonNext 2027 poster submission. Everything in this repository
+Artifact for the TritonNext 2027 poster submission.
+
+**DOI:** [10.5281/zenodo.24745888](https://doi.org/10.5281/zenodo.24745888) Everything in this repository
 is measured on one machine — an RTX 5070 Laptop GPU with 7.96 GiB usable memory —
 and every number in the poster is reproducible from these scripts.
 
@@ -144,7 +146,7 @@ Hashes of the files a reviewer is most likely to check:
 |---|---|
 | `data/sweep.jsonl` | `90e804e2925b2db50d86aed0253fa6ed60f6138680d58639db134b93ce8f7bab` |
 | `data/e1_matrix.jsonl` | `dd079ad5251387fc6a9296262574043c5c783b45ec351f9ca5398b4baeac29c8` |
-| `tritonnext2027_supplement.pdf` | `05edbcd9ea709e3056be650de9f05563fcedbd6934522191b86ed50acb28fe29` |
+| `tritonnext2027_supplement.pdf` | `fbc3ddc9c324a82e18c2f2e8a16c511a561748dc567472cfce505cf75e4cb707` |
 
 ## Citing
 
