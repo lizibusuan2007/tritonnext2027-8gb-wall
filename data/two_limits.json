@@ -1,0 +1,60 @@
+{
+  "limit_sm120_bytes": 101376,
+  "limit_sm80_bytes": 166912,
+  "ratio": 1.646,
+  "predictions_matched": 14,
+  "predictions_total": 14,
+  "flipped_to_runnable": 4,
+  "rows": [
+    {
+      "config": "attn 128x128 s4",
+      "required_bytes": 114688,
+      "on_a100": "ok"
+    },
+    {
+      "config": "gemm 256x64x64 s4",
+      "required_bytes": 122880,
+      "on_a100": "ok"
+    },
+    {
+      "config": "gemm 256x128x64 s4",
+      "required_bytes": 147456,
+      "on_a100": "ok"
+    },
+    {
+      "config": "gemm 256x256x32 s6",
+      "required_bytes": 163840,
+      "on_a100": "ok"
+    },
+    {
+      "config": "gemm 256x128x32 s8",
+      "required_bytes": 172032,
+      "on_a100": "OOR"
+    },
+    {
+      "config": "gemm 256x256x64 s4",
+      "required_bytes": 196608,
+      "on_a100": "OOR"
+    },
+    {
+      "config": "gemm 128x128x64 s8",
+      "required_bytes": 229376,
+      "on_a100": "OOR"
+    },
+    {
+      "config": "gemm 256x128x64 s6",
+      "required_bytes": 245760,
+      "on_a100": "OOR"
+    },
+    {
+      "config": "gemm 128x256x64 s6",
+      "required_bytes": 245760,
+      "on_a100": "OOR"
+    },
+    {
+      "config": "gemm 256x256x64 s6",
+      "required_bytes": 327680,
+      "on_a100": "OOR"
+    }
+  ]
+}
