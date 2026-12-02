@@ -2,9 +2,12 @@
   "limit_sm120_bytes": 101376,
   "limit_sm80_bytes": 166912,
   "ratio": 1.646,
-  "predictions_matched": 14,
-  "predictions_total": 14,
-  "flipped_to_runnable": 4,
+  "level": "footprint",
+  "note": "rows are distinct footprints; w4/w8 variants share a footprint. See data/a100_result.json for the config-level record (14 rows).",
+  "predictions_matched_configs": 14,
+  "predictions_total_configs": 14,
+  "flipped_configs": 6,
+  "flipped_distinct_footprints": 4,
   "rows": [
     {
       "config": "attn 128x128 s4",

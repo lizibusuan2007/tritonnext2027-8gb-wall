@@ -35,7 +35,7 @@ def style_sheet():
                              fontSize=11, leading=13, textColor=ACCENT,
                              spaceBefore=7, spaceAfter=3),
         "body": ParagraphStyle("b", parent=ss["Normal"], fontName="Helvetica",
-                               fontSize=9.2, leading=13.2, alignment=4, spaceAfter=6),
+                               fontSize=9.0, leading=12.6, alignment=4, spaceAfter=4),
         "cap": ParagraphStyle("c", parent=ss["Normal"], fontName="Helvetica-Oblique",
                               fontSize=8.2, leading=11, textColor=colors.HexColor("#555"),
                               spaceBefore=3, spaceAfter=8),
@@ -63,15 +63,16 @@ def build(out_path):
     doc = SimpleDocTemplate(str(out_path), pagesize=A4,
                             leftMargin=18 * mm, rightMargin=18 * mm,
                             topMargin=15 * mm, bottomMargin=15 * mm,
-                            title="Three Walls and a Silent Cliff",
+                            title="Three Walls and a Silent Cliff: An Architecture-Independent "
+                                  "Feasibility Model for Triton Kernel Configurations",
                             author="Yichen Li")
     W = doc.width
     flow = []
 
     # ---------------- 第 1 页 ----------------
     flow.append(Paragraph(
-        "Three Walls and a Silent Cliff: What Really Limits Triton Kernels "
-        "on an 8 GB Laptop GPU", st["title"]))
+        "Three Walls and a Silent Cliff: An Architecture-Independent Feasibility "
+        "Model for Triton Kernel Configurations", st["title"]))
     flow.append(Paragraph(
         "Yichen Li &nbsp;|&nbsp; Liaoning Police College &nbsp;|&nbsp; "
         "ORCID 0009-0008-0854-0147 &nbsp;|&nbsp; 19734105688@163.com", st["author"]))
@@ -154,52 +155,78 @@ def build(out_path):
     flow.append(PageBreak())
 
     # ---------------- 第 2 页 ----------------
-    flow.append(Paragraph("The VRAM wall is soft, and the cliff is silent", st["h2"]))
     flow.append(Paragraph(
         "No configuration in the sweep exhausted global memory (peak 768 MiB). Pushing further, "
         "the device accepts allocations far past its nominal capacity: 14 GiB is held on a "
-        "7.96 GiB device before OOM. The cost is not an error but a collapse in bandwidth, "
-        "measured block by block while the allocation grew.", st["body"]))
+        "7.96 GiB device before OOM. The cost is not an error but a collapse in bandwidth - from "
+        "345 to 11-33 GB/s, an order of magnitude, with nothing raised - measured block by block "
+        "while the allocation grew. The cliff starts when free memory reaches zero, before the "
+        "nominal limit. In realistic MLP shapes (hidden = 4096, two projections) the binding "
+        "point is 262k tokens.", st["body"]))
 
-    flow += fig(FIG / "fig5_silent_cliff.png", W * 0.86,
-                "Fig. 2 - Copy bandwidth while holding an increasing amount on an 8 GiB device. "
-                "The cliff begins when free memory reaches zero (~7 GiB), before the nominal "
-                "limit, and settles at 11-33 GB/s. No error is raised at any point.", st)
-
-    flow.append(Paragraph("Where the 8 GiB actually binds", st["h2"]))
+    flow.append(Paragraph("One number replaced: the model transfers", st["h2"]))
     flow.append(Paragraph(
-        "For a two-projection MLP (hidden = 4096), peak memory rises from 456 MiB at 16k tokens "
-        "to 6,216 MiB at 262k tokens; 524k tokens raises OOM. Single-kernel tuning never "
-        "approaches this, which is why the nominal capacity is the wrong thing to tune against.",
-        st["body"]))
+        "The model's only device-specific input is the limit Triton prints. On sm_120 that is "
+        "101,376 B; on an A100 (sm_80) it is 166,912 B. Substituting that single number, and "
+        "without refitting anything, we predicted the fate of 14 configurations that Triton had "
+        "rejected on sm_120 - before touching the machine. All 14 predictions held. The eight "
+        "that remained infeasible on the A100 reported exactly the same required footprint as on "
+        "sm_120, byte for byte, from the second device's own error text; the six that fit there "
+        "compiled and ran unchanged. The two configurations nearest the boundary miss it by 0.6% "
+        "and 3%, which makes this a boundary test rather than a margin.", st["body"]))
+    flow += fig(FIG / "fig7_two_limits.png", W * 0.70,
+                "Fig. 2 - Fourteen configurations rejected on sm_120 (10 distinct footprints; "
+                "w4/w8 variants share one), re-tested on an A100. Footprints for the eight still "
+                "rejected were re-read from the A100's own error text and matched byte for byte; "
+                "the two dashed lines are the measured limits.", st)
 
-    flow.append(Paragraph("Autotune is not the problem", st["h2"]))
+    flow.append(Paragraph("Extending the table", st["h2"]))
     flow.append(Paragraph(
-        "Comparing Triton's autotuner against the measured oracle over 76 configurations: "
-        "autotune is 2.4% faster at 1024^3, 3.7% faster at 2048^3, and 3.7% slower at 4096^3 - "
-        "all within run-to-run noise. Its real cost is 8-18 s of search and opacity: rejected "
-        "candidates are dropped silently, so the feasible set cannot be audited. Our formulas "
-        "make that set visible before compilation.", st["body"]))
+        "Because the limit is printed by Triton itself, measuring it on an unfamiliar accelerator "
+        "takes one deliberately oversized launch:", st["body"]))
+    flow.append(Paragraph(
+        "try: kernel[(1,)](..., BLOCK_M=256, BLOCK_N=256, BLOCK_K=64, num_stages=6)", st["mono"]))
+    flow.append(Paragraph(
+        "except Exception as e: print(e)   # -> 'Hardware limit: 166912'", st["mono"]))
+    tbl = [
+        ["devices", "limit (B)", "source", "validated"],
+        ["sm_120, RTX 5070 Laptop", "101,376", "error text", "42/42 rejections, 297/297 classification"],
+        ["sm_80, A100-PCIE-40GB", "166,912", "error text", "14/14 held-out predictions"],
+        ["your accelerator", "?", "one launch", "-"],
+    ]
+    t2 = Table(tbl, colWidths=[42 * mm, 20 * mm, 22 * mm, W - 84 * mm])
+    t2.setStyle(TableStyle([
+        ("FONT", (0, 0), (-1, 0), "Helvetica-Bold", 8.0),
+        ("FONT", (0, 1), (-1, -1), "Helvetica", 8.0),
+        ("TEXTCOLOR", (0, 0), (-1, 0), ACCENT),
+        ("VALIGN", (0, 0), (-1, -1), "TOP"),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 3),
+        ("TOPPADDING", (0, 0), (-1, -1), 3),
+        ("LINEBELOW", (0, 0), (-1, -2), 0.25, colors.HexColor("#dddddd")),
+        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#eef3f8")),
+    ]))
+    flow.append(Spacer(1, 4))
+    flow.append(t2)
 
     flow.append(Paragraph("Contributions", st["h2"]))
     for b in [
-        "A decomposition of 'is small memory the bottleneck?' into three barriers of different "
-        "nature - on-chip, nominal capacity, and a silent bandwidth cliff - each quantified.",
-        "Byte-exact feasibility models for GEMM and attention, each derived from the kernel body, "
-        "matching 42 of 42 out-of-resource decisions with zero error.",
-        "Quantified evidence of silent oversubscription on WSL2: 14 GiB held on a 7.96 GiB "
-        "device, and a 10-30x bandwidth collapse with no error signal.",
-        "A reproducible harness (369 configurations, raw data, plotting and analysis scripts) "
-        "plus documentation of two calibration traps that cause 3x and 15% measurement errors.",
+        "Three barriers of different nature - on-chip, nominal capacity, and a silent bandwidth "
+        "cliff - each quantified.",
+        "Byte-exact feasibility models for GEMM and attention, matching 42/42 rejections; held "
+        "out on an A100, 14/14 predictions held and six rejected configurations ran.",
+        "Silent oversubscription on WSL2: 14 GiB held on a 7.96 GiB device, with a 10-30x "
+        "bandwidth collapse and no error signal.",
+        "A reproducible harness (369 configurations, raw data, scripts) plus two calibration "
+        "traps that cause 3x and 15% errors.",
     ]:
         flow.append(Paragraph(b, st["bullet"], bulletText="\u2022"))
 
     flow.append(Paragraph("Availability", st["h2"]))
     flow.append(Paragraph(
-        "All scripts, raw measurement records and figure-generation code are released with this "
-        "abstract. Reproducing every figure requires only a single consumer GPU and the two "
-        "environment tiers tested here (CUDA 12.8 and 13.0); both pass all six capability probes.",
-        st["body"]))
+        "All scripts, raw data and figure code are released under DOI 10.5281/zenodo.24745888 "
+        "(https://github.com/lizibusuan2007/tritonnext2027-8gb-wall, SHA256SUMS at the root). "
+        "Reproducing every figure needs one consumer GPU. Both CUDA tiers tested here (12.8 and "
+        "13.0) pass all six capability probes.", st["body"]))
 
     doc.build(flow)
     print(f"PDF written: {Path(out_path).resolve()}")

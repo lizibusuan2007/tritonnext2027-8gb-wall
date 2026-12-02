@@ -60,8 +60,8 @@ def main():
 
     ax.set_yticks(list(y))
     ax.set_yticklabels(labels, fontsize=8)
-    ax.set_xlabel("shared memory required, read from Triton's error text (KiB)")
-    ax.set_title("Same model, one number replaced: 14 held-out predictions, 14 held",
+    ax.set_xlabel("shared memory required (KiB)")
+    ax.set_title("14 configurations (10 distinct footprints): 14 of 14 predictions held",
                  fontsize=10.5)
     ax.set_xlim(0, max(reqs) * 1.22)
     ax.grid(axis="x", alpha=0.22)
@@ -83,9 +83,13 @@ def main():
         "limit_sm120_bytes": LIMIT_SM120,
         "limit_sm80_bytes": LIMIT_SM80,
         "ratio": round(LIMIT_SM80 / LIMIT_SM120, 3),
-        "predictions_matched": 14,
-        "predictions_total": 14,
-        "flipped_to_runnable": sum(1 for r in ROWS if r[2] == "ok"),
+        "level": "footprint",
+        "note": "rows are distinct footprints; w4/w8 variants share a footprint. "
+                "See data/a100_result.json for the config-level record (14 rows).",
+        "predictions_matched_configs": 14,
+        "predictions_total_configs": 14,
+        "flipped_configs": 6,
+        "flipped_distinct_footprints": sum(1 for r in ROWS if r[2] == "ok"),
         "rows": [{"config": r[0], "required_bytes": r[1], "on_a100": r[2]} for r in ROWS],
     }
     p = Path("data/two_limits.json")
