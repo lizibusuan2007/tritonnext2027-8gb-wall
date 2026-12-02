@@ -55,6 +55,18 @@ At no point is an error raised. The failure surfaces as *"this kernel is slow"*.
 
 ---
 
+### Bandwidth calibers
+
+Three different quantities appear in this artifact and they are not interchangeable.
+
+| figure | what it measures |
+|---|---|
+| 345 GB/s | 3-stream vector add, L2-flushed, 256 MiB buffers |
+| 302-327 GB/s | copy (read + write), device-resident |
+| 11-33 GB/s | the same copy once free memory has reached zero |
+
+All are achieved figures. We do not report a share of the vendor's rated bandwidth.
+
 ## Repository layout
 
 ```
@@ -147,7 +159,7 @@ Hashes of the files a reviewer is most likely to check:
 |---|---|
 | `data/sweep.jsonl` | `90e804e2925b2db50d86aed0253fa6ed60f6138680d58639db134b93ce8f7bab` |
 | `data/e1_matrix.jsonl` | `dd079ad5251387fc6a9296262574043c5c783b45ec351f9ca5398b4baeac29c8` |
-| `tritonnext2027_supplement.pdf` | `0ad42ef97e70e5a620ece66397738336e954a3d9b34a563e3faec589c0263a86` |
+| `tritonnext2027_supplement.pdf` | `6f48feb7071824d05f24ce99e4896f85fc2999a104f590c55f5f1b7a8dfa4978` |
 
 ## Citing
 
