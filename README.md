@@ -4,8 +4,9 @@
 
 Artifact for the TritonNext 2027 poster submission.
 
-**DOI:** [10.5281/zenodo.24745888](https://doi.org/10.5281/zenodo.24745888) Everything in this repository
-is measured on one machine — an RTX 5070 Laptop GPU with 7.96 GiB usable memory —
+**DOI:** [10.5281/zenodo.24745887](https://doi.org/10.5281/zenodo.24745887) (concept DOI — always resolves to the latest version)
+
+Everything in this repository is measured on one machine — an RTX 5070 Laptop GPU with 7.96 GiB usable memory —
 and every number in the poster is reproducible from these scripts.
 
 > Yichen Li, Liaoning Police College — ORCID [0009-0008-0854-0147](https://orcid.org/0009-0008-0854-0147)
@@ -146,7 +147,7 @@ Hashes of the files a reviewer is most likely to check:
 |---|---|
 | `data/sweep.jsonl` | `90e804e2925b2db50d86aed0253fa6ed60f6138680d58639db134b93ce8f7bab` |
 | `data/e1_matrix.jsonl` | `dd079ad5251387fc6a9296262574043c5c783b45ec351f9ca5398b4baeac29c8` |
-| `tritonnext2027_supplement.pdf` | `c39b13c115ea464b514a75163ded21ec8347cd05e1fa2a1df1712c408100c267` |
+| `tritonnext2027_supplement.pdf` | `0ad42ef97e70e5a620ece66397738336e954a3d9b34a563e3faec589c0263a86` |
 
 ## Citing
 
