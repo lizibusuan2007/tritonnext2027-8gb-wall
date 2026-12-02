@@ -1,0 +1,19 @@
+OOR 记录 42 条，其中含 Required 数字的 42 条
+硬件上限（所有记录一致？）：{101376}
+
+=== 与实测 Required 字节数的吻合情况 ===
+matmul 样本 33 条
+  (BM*BK+BK*BN)*2*stages         精确命中 0/33 =  0.0%  平均误差 +45428.4 B
+  (BM*BK+BK*BN)*2*(stages-1)     精确命中 33/33 = 100.0%  平均误差 +0.0 B
+attention 样本 9 条
+  BM*D*2 + 2*BN*D*2*(stages-1)  精确命中 9/9 = 100.0%
+
+合计：42/42 条 OOR 判定的资源需求被字节级精确预测（100.0%）
+注：config 记法为 BLOCK_M x BLOCK_N x BLOCK_K
+
+=== 边界间隔（各自正确公式 vs 99 KiB 上限）===
+  matmul: 最大可行 96.0 KiB ｜ 最小不可行 120.0 KiB ｜ 硬件上限 99.0 KiB
+  attention: 最大可行 64.0 KiB ｜ 最小不可行 112.0 KiB ｜ 硬件上限 99.0 KiB
+
+结论：(BM·BK + BK·BN)·2·(num_stages−1) 对 GEMM 是精确等式；
+      attention 需用 BM·D·2 + 2·BN·D·2·(num_stages−1)。两者都由 kernel 体结构决定。

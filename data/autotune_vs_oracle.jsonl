@@ -1,0 +1,3 @@
+{"shape": "1024^3", "declared_configs": 76, "chosen": "256x128x64_s3_w8", "autotune_tflops": 34.9, "autotune_search_s": 17.6, "oracle": "256x64x32_s3_w8", "oracle_tflops": 34.09, "gap_pct": -2.37}
+{"shape": "2048^3", "declared_configs": 76, "chosen": "128x64x32_s3_w4", "autotune_tflops": 43.27, "autotune_search_s": 7.9, "oracle": "64x128x32_s2_w4", "oracle_tflops": 41.75, "gap_pct": -3.65}
+{"shape": "4096^3", "declared_configs": 76, "chosen": "256x128x32_s4_w8", "autotune_tflops": 41.55, "autotune_search_s": 9.9, "oracle": "256x128x64_s3_w8", "oracle_tflops": 43.14, "gap_pct": 3.68}

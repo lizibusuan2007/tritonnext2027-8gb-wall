@@ -1,0 +1,11 @@
+{"case": "gemm", "shape": "4096^3", "status": "ok", "peak_mib": 104.1, "latency_ms": 178.79, "tflops": 0.8}
+{"case": "gemm", "shape": "8192^3", "status": "ok", "peak_mib": 392.1, "latency_ms": 21.69, "tflops": 50.7}
+{"case": "gemm", "shape": "16384^3", "status": "ok", "peak_mib": 1544.1, "latency_ms": 200.11, "tflops": 44.0}
+{"case": "gemm", "shape": "24576^3", "status": "ok", "peak_mib": 3464.1, "latency_ms": 767.85, "tflops": 38.7}
+{"case": "gemm", "shape": "32768^3", "status": "ok", "peak_mib": 6152.1, "latency_ms": 1744.8, "tflops": 40.3}
+{"case": "gemm", "shape": "40960^3", "status": "ok", "peak_mib": 9608.1, "latency_ms": 3645.58, "tflops": 37.7}
+{"case": "mlp", "shape": "tokens=16384", "status": "ok", "peak_mib": 456.1, "latency_ms": 21.76, "tflops": 50.5}
+{"case": "mlp", "shape": "tokens=65536", "status": "ok", "peak_mib": 1608.1, "latency_ms": 91.16, "tflops": 48.2}
+{"case": "mlp", "shape": "tokens=131072", "status": "ok", "peak_mib": 3144.1, "latency_ms": 185.42, "tflops": 47.4}
+{"case": "mlp", "shape": "tokens=262144", "status": "ok", "peak_mib": 6216.1, "latency_ms": 374.76, "tflops": 46.9}
+{"case": "mlp", "shape": "tokens=524288", "status": "OOM", "error": "estimated 16.0 GiB > 8 GiB"}

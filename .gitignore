@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.venv-*/
+*.egg-info/
+
+# generated
+figures/_pdf_page*.png
+*.log
+data/tmp/
+
+# editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

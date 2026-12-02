@@ -1,0 +1,27 @@
+{
+  "device_info": {
+    "device": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "vram_gib": 7.96,
+    "sm_count": 36,
+    "capability": [
+      12,
+      0
+    ],
+    "l2_mib": 32.0,
+    "smem_per_sm_kib": 100.0,
+    "smem_per_block_kib": 48.0,
+    "regs_per_sm": 65536
+  },
+  "bandwidth_gbs": {
+    "triton_add_3stream": 295.8,
+    "torch_copy_2stream": 301.7
+  },
+  "bf16_tflops_cublas": {
+    "2048": 40.8,
+    "4096": 38.2,
+    "8192": 38.5
+  },
+  "fp32_tflops_cublas": 6.8,
+  "torch": "2.11.0+cu128",
+  "triton": "3.6.0"
+}

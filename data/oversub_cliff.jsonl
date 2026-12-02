@@ -1,0 +1,13 @@
+{"held_gib": 2.0, "gbs": 303.2, "free_gib": 4.81, "status": "ok"}
+{"held_gib": 3.0, "gbs": 300.9, "free_gib": 3.81, "status": "ok"}
+{"held_gib": 4.0, "gbs": 301.6, "free_gib": 2.81, "status": "ok"}
+{"held_gib": 5.0, "gbs": 301.2, "free_gib": 1.44, "status": "ok"}
+{"held_gib": 6.0, "gbs": 176.3, "free_gib": 0.44, "status": "ok"}
+{"held_gib": 7.0, "gbs": 15.0, "free_gib": 0.0, "status": "ok"}
+{"held_gib": 8.0, "gbs": 17.4, "free_gib": 0.0, "status": "ok"}
+{"held_gib": 9.0, "gbs": 15.9, "free_gib": 0.0, "status": "ok"}
+{"held_gib": 10.0, "gbs": 16.0, "free_gib": 0.0, "status": "ok"}
+{"held_gib": 11.0, "gbs": 14.2, "free_gib": 0.0, "status": "ok"}
+{"held_gib": 12.0, "gbs": 11.6, "free_gib": 0.0, "status": "ok"}
+{"held_gib": 13.0, "gbs": 13.2, "free_gib": 0.0, "status": "ok"}
+{"held_gib": 14.0, "gbs": null, "free_gib": 0.0, "status": "OOM"}

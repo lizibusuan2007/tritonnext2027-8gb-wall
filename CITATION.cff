@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this artifact, please cite it as below."
+type: software
+title: "Three Walls and a Silent Cliff: What Really Limits Triton Kernels on an 8 GB Laptop GPU"
+abstract: >-
+  A measurement study of what constrains Triton kernel work on a single 8 GB
+  consumer Blackwell laptop GPU: a byte-exactly predictable on-chip shared-memory
+  wall (42/42 out-of-resource decisions), a nominal VRAM limit that WSL2 permits
+  to be oversubscribed to 14 GiB on a 7.96 GiB device, and a silent 10-30x
+  bandwidth collapse with no error signal once free memory reaches zero.
+authors:
+  - family-names: "Li"
+    given-names: "Yichen"
+    orcid: "https://orcid.org/0009-0008-0854-0147"
+    affiliation: "Liaoning Police College"
+version: 1.0.0
+date-released: "2026-12-02"
+license: MIT
+keywords:
+  - Triton
+  - GPU kernels
+  - shared memory
+  - autotuning
+  - Blackwell
+  - WSL2
+  - memory oversubscription
+  - performance portability

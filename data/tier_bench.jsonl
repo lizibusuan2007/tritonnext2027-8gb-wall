@@ -1,0 +1,6 @@
+{"case": "vec_add", "n": 67108864, "ms": 2.4792, "gbs": 324.8, "label": "cu128", "torch": "2.11.0+cu128", "cuda_build": "12.8", "triton": "3.6.0", "ts": "13:16:59"}
+{"case": "matmul4096", "ms": 3.698, "tflops": 37.17, "label": "cu128", "torch": "2.11.0+cu128", "cuda_build": "12.8", "triton": "3.6.0", "ts": "13:16:59"}
+{"case": "attn2048", "ms": 0.037, "tflops": 29.0, "label": "cu128", "torch": "2.11.0+cu128", "cuda_build": "12.8", "triton": "3.6.0", "ts": "13:16:59"}
+{"case": "vec_add", "n": 67108864, "ms": 2.4748, "gbs": 325.4, "label": "cu130", "torch": "2.11.0+cu130", "cuda_build": "13.0", "triton": "3.6.0", "ts": "13:17:04"}
+{"case": "matmul4096", "ms": 3.537, "tflops": 38.86, "label": "cu130", "torch": "2.11.0+cu130", "cuda_build": "13.0", "triton": "3.6.0", "ts": "13:17:04"}
+{"case": "attn2048", "ms": 0.037, "tflops": 29.0, "label": "cu130", "torch": "2.11.0+cu130", "cuda_build": "13.0", "triton": "3.6.0", "ts": "13:17:04"}
