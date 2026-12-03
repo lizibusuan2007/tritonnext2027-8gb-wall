@@ -75,7 +75,7 @@ def main():
     fig.tight_layout()
     out = Path("figures/fig7_two_limits.png")
     out.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(out, dpi=240)
+    fig.savefig(out, dpi=520)
     plt.close(fig)
     print(f"→ {out.resolve()}")
 

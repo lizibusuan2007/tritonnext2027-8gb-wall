@@ -159,7 +159,7 @@ Hashes of the files a reviewer is most likely to check:
 |---|---|
 | `data/sweep.jsonl` | `90e804e2925b2db50d86aed0253fa6ed60f6138680d58639db134b93ce8f7bab` |
 | `data/e1_matrix.jsonl` | `dd079ad5251387fc6a9296262574043c5c783b45ec351f9ca5398b4baeac29c8` |
-| `tritonnext2027_supplement.pdf` | `6f48feb7071824d05f24ce99e4896f85fc2999a104f590c55f5f1b7a8dfa4978` |
+| `tritonnext2027_supplement.pdf` | `631c5da569bbf8c9f4dcb1785631efee43994452bb282240d4e568127a14d301` |
 
 ## Citing
 

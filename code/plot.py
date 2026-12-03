@@ -203,11 +203,20 @@ def fig5(out, cliff_path="data/oversub_cliff.jsonl"):
 
     ax.set_xlabel("memory held on an 8 GiB device (GiB)")
     ax.set_ylabel("copy bandwidth (GB/s)")
-    ax.set_title("the silent cliff: 10–25× slower, no error")
-    ax.legend(fontsize=8, frameon=False)
+    # 比值从数据算，不写死。阈值取 250：平台约 300 GB/s，
+    # 6 GiB 那点 176 GB/s 已在崩塌过程中，不能算作崖前。
+    pre = [r for r in ok if r["gbs"] > 250]
+    post = [r for r in ok if r["gbs"] <= 100]
+    if pre and post:
+        hi = max(r["gbs"] for r in pre) / min(r["gbs"] for r in post)
+        lo = min(r["gbs"] for r in pre) / max(r["gbs"] for r in post)
+        ax.set_title(f"the silent cliff: {lo:.0f}\u2013{hi:.0f}\u00d7 slower, no error")
+    else:
+        ax.set_title("the silent cliff: no error raised")
+    ax.legend(fontsize=8, frameon=False, loc="lower left", bbox_to_anchor=(0.02, 0.02))
     ax.grid(alpha=0.25)
     fig.tight_layout()
-    fig.savefig(out, dpi=220)
+    fig.savefig(out, dpi=640)
     plt.close(fig)
     return True
 
