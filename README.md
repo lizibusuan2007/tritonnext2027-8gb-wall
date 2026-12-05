@@ -89,7 +89,31 @@ results/    saved console output for reviewers who prefer not to run anything
 | `analyze.py` | turns `sweep.jsonl` into summary tables |
 | `plot.py` | regenerates every figure |
 | `tier_bench.py` | same kernels across CUDA 12.8 / 13.0 tiers |
-| `make_pdf.py` | builds the 2-page supplement |
+| `make_pdf.py` | builds the 3-page supplement |
+| `ascend_probe.py` | the same procedure on an Ascend 910B4 (CANN 8.3, triton-ascend 3.2.0) |
+| `ascend_round2..10.py` | the rounds that falsified six intermediate hypotheses; see `data/ascend_final.md` |
+| `probe_limit_bisect.py` | recovers a device's budget from compile success/failure alone (8 compiles, 1%) |
+| `make_fig2_dot.py` | regenerates Fig. 2 (the dot plot, not the earlier bar chart) |
+| `make_qr.py` | the DOI QR code on the poster |
+
+### A second vendor
+
+`data/ascend_final.md` records a full repetition of the procedure on Huawei Ascend 910B4.
+The short version: the *method* travels, the *coefficients* do not. That toolchain reports
+three budgets rather than one — 131,072 B for the fp32 accumulator tile (`cc overflow`),
+524,288 B for operand staging (`cbuf overflow`), 196,608 B for kernels without a `tl.dot`
+(`ub overflow`) — and the GEMM footprint needs an extra term the GPU model does not have:
+
+```
+fits  <=>  BM*BN*4 <= 131,072 B   and   2*(BM*BK + BK*BN)*elem_bytes <= 524,288 B
+```
+
+33 measured shapes followed with no exception, and 8 configurations predicted before being
+compiled all held. Kernels containing no `tl.dot` were bounded only by the 196,608 B unified
+buffer, which is the edge of the model rather than a fault in it.
+
+`data/ascend_final.md` also lists the six hypotheses that measurement falsified — including
+two of ours that looked obvious at the time.
 
 `data/` fields worth knowing: `status` is one of `ok`, `OOR` (out of resources),
 `OOM`, `ERR`; `wall_s` is the wall-clock spent on that configuration, including the

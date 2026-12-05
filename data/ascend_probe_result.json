@@ -1,0 +1,100 @@
+{
+  "meta": {
+    "device": "Ascend 910B4 (Atlas 800T/I A2 class), 1 x ascend-snt9b1",
+    "host": "Huawei Cloud ModelArts Notebook, 华南-广州",
+    "image": "pytorch_2.7.1-cann_8.3.rc1-py_3.11-hce_2.0.2509-aarch64-snt9b",
+    "python": "3.11.10", "torch": "2.7.1+cpu", "torch_npu": "2.7.1",
+    "triton": "3.2.0 (triton-ascend)", "cann": "8.3.RC1",
+    "date": "2026-12-05",
+    "session": "two rounds, ~35 min of billed time",
+    "note_install": "Image shipped triton 3.6.0; it MUST be removed before triton-ascend imports. triton-ascend ships a complete triton tree; triton==3.2.0 is not on the mirror for aarch64 and is not needed."
+  },
+
+  "final_model": {
+    "rule": "fits  <=>  BM*BN*4 <= 131072  AND  2*(BM*BK + BK*BN)*2 <= 524288",
+    "accumulator_budget_bytes": 131072,
+    "accumulator_budget_kib": 128,
+    "operand_budget_bytes": 524288,
+    "operand_budget_kib": 512,
+    "operand_buffers": 2,
+    "element_bytes": 2,
+    "points_fitted": 29,
+    "exceptions": 0
+  },
+
+  "two_error_families": {
+    "accumulator": {
+      "trigger": "BM*BN*4 > 131072",
+      "message": "cc overflow, requires <N> bits while 1048576 bits available",
+      "reports": "BM*BN*4*8 bits, exactly",
+      "verified_on": ["256x256x16 -> 2097152", "256x256x128 -> 2097152"]
+    },
+    "operand_staging": {
+      "trigger": "2*(BM*BK + BK*BN)*2 > 524288",
+      "message": "different pass (not 'cc overflow'), also reports a required-bits figure",
+      "reports": "2*(BM*BK + BK*BN)*2*8 bits, exactly",
+      "verified_on": [
+        "32x512x256 -> 4456448",
+        "512x32x256 -> 4456448",
+        "128x256x1024 -> 12582912"
+      ]
+    }
+  },
+
+  "comparison_with_gpu": {
+    "nvidia_sm120_5070": {
+      "expressed_as": "(BM*BK + BK*BN) * S * (num_stages - 1)",
+      "budget": "101376 B (99 KiB)",
+      "extra_term": "none",
+      "unit_in_message": "bytes",
+      "buffers_determined_by": "num_stages"
+    },
+    "ascend_910b4": {
+      "expressed_as": "2*(BM*BK + BK*BN)*2  AND  BM*BN*4",
+      "budget": "524288 B (512 KiB) and 131072 B (128 KiB)",
+      "extra_term": "fp32 accumulator not present on the GPU formula",
+      "unit_in_message": "bits",
+      "buffers_determined_by": "fixed at 2"
+    },
+    "conclusion": "Same closed-form shape, different constants, and one extra term on Ascend. The framework (one reported budget -> predicted verdict) transfers; the coefficients do not."
+  },
+
+  "bisection_lesson": {
+    "attempt": "binary search ordered by bm*bk + bk*bn (the GPU proxy)",
+    "compiles": 8,
+    "result": "invalid",
+    "why": "256x256x128 (volume 65536) fails while 128x256x256 (volume 98304) succeeds - non-monotone in the borrowed metric, so bisection on it is unsound."
+  },
+
+  "all_measurements": [
+    {"bm": 128, "bn": 256, "bk": 256,  "result": "ok"},
+    {"bm": 256, "bn": 128, "bk": 256,  "result": "ok"},
+    {"bm": 256, "bn": 128, "bk": 128,  "result": "ok"},
+    {"bm": 128, "bn": 128, "bk": 256,  "result": "ok"},
+    {"bm": 64,  "bn": 512, "bk": 256,  "result": "fail"},
+    {"bm": 512, "bn": 64,  "bk": 256,  "result": "fail"},
+    {"bm": 128, "bn": 256, "bk": 512,  "result": "fail"},
+    {"bm": 128, "bn": 256, "bk": 1024, "result": "fail"},
+    {"bm": 32,  "bn": 512, "bk": 256,  "result": "fail"},
+    {"bm": 512, "bn": 32,  "bk": 256,  "result": "fail"},
+    {"bm": 256, "bn": 256, "bk": 128,  "result": "fail"},
+    {"bm": 256, "bn": 256, "bk": 16,   "result": "fail"},
+    {"bm": 512, "bn": 512, "bk": 64,   "result": "fail"},
+    {"bm": 256, "bn": 256, "bk": 256,  "result": "fail"},
+    {"bm": 256, "bn": 128, "bk": 64,   "result": "ok"},
+    {"bm": 128, "bn": 128, "bk": 128,  "result": "ok"},
+    {"bm": 64,  "bn": 64,  "bk": 64,   "result": "ok"},
+    {"bm": 256, "bn": 64,  "bk": 256,  "result": "ok"},
+    {"bm": 64,  "bn": 256, "bk": 128,  "result": "ok"},
+    {"bm": 256, "bn": 256, "bk": 32,   "result": "fail"},
+    {"bm": 512, "bn": 128, "bk": 64,   "result": "fail"},
+    {"bm": 128, "bn": 512, "bk": 64,   "result": "fail"},
+    {"bm": 64,  "bn": 128, "bk": 1024, "result": "fail"},
+    {"bm": 64,  "bn": 512, "bk": 32,   "result": "ok"},
+    {"bm": 256, "bn": 64,  "bk": 512,  "result": "fail"},
+    {"bm": 128, "bn": 128, "bk": 512,  "result": "ok"},
+    {"bm": 512, "bn": 512, "bk": 16,   "result": "fail"},
+    {"bm": 32,  "bn": 32,  "bk": 1024, "result": "ok"},
+    {"bm": 256, "bn": 128, "bk": 256,  "result": "ok"}
+  ]
+}
