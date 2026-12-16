@@ -1,0 +1,113 @@
+{
+  "mm": [
+    {
+      "BM": 64,
+      "BN": 512,
+      "BK": 32,
+      "warps": 4,
+      "status": "ERR",
+      "required": null,
+      "err": "Triton Error [MUSA]: invalid argument"
+    },
+    {
+      "BM": 64,
+      "BN": 512,
+      "BK": 32,
+      "warps": 8,
+      "status": "ERR",
+      "required": null,
+      "err": "Triton Error [MUSA]: invalid argument"
+    },
+    {
+      "BM": 32,
+      "BN": 256,
+      "BK": 64,
+      "warps": 4,
+      "status": "ERR",
+      "required": null,
+      "err": "Triton Error [MUSA]: invalid argument"
+    },
+    {
+      "BM": 32,
+      "BN": 256,
+      "BK": 64,
+      "warps": 8,
+      "status": "ERR",
+      "required": null,
+      "err": "Triton Error [MUSA]: invalid argument"
+    },
+    {
+      "BM": 128,
+      "BN": 16,
+      "BK": 128,
+      "warps": 4,
+      "status": "ERR",
+      "required": null,
+      "err": "Triton Error [MUSA]: invalid argument"
+    },
+    {
+      "BM": 128,
+      "BN": 16,
+      "BK": 128,
+      "warps": 8,
+      "status": "ERR",
+      "required": null,
+      "err": "Triton Error [MUSA]: invalid argument"
+    },
+    {
+      "BM": 16,
+      "BN": 128,
+      "BK": 128,
+      "warps": 4,
+      "status": "ERR",
+      "required": null,
+      "err": "Triton Error [MUSA]: invalid argument"
+    },
+    {
+      "BM": 16,
+      "BN": 128,
+      "BK": 128,
+      "warps": 8,
+      "status": "ERR",
+      "required": null,
+      "err": "Triton Error [MUSA]: invalid argument"
+    }
+  ],
+  "softmax": [
+    {
+      "BLOCK_N": 4096,
+      "rows": 1024,
+      "status": "ok",
+      "required": null,
+      "err": ""
+    },
+    {
+      "BLOCK_N": 8192,
+      "rows": 1024,
+      "status": "ok",
+      "required": null,
+      "err": ""
+    },
+    {
+      "BLOCK_N": 16384,
+      "rows": 1024,
+      "status": "ok",
+      "required": null,
+      "err": ""
+    },
+    {
+      "BLOCK_N": 32768,
+      "rows": 1024,
+      "status": "ok",
+      "required": null,
+      "err": ""
+    },
+    {
+      "BLOCK_N": 65536,
+      "rows": 1024,
+      "status": "ok",
+      "required": null,
+      "err": ""
+    }
+  ]
+}

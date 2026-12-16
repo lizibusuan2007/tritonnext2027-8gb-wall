@@ -1,0 +1,754 @@
+{
+  "triton/backends/mtgpu/__init__.py": [],
+  "triton/backends/mtgpu/compiler.py": [
+    [
+      147,
+      "    def pack_metadata(self, metadata):"
+    ],
+    [
+      149,
+      "            metadata.num_warps,"
+    ],
+    [
+      150,
+      "            metadata.num_ctas,"
+    ],
+    [
+      151,
+      "            metadata.shared,"
+    ],
+    [
+      152,
+      "            metadata.cluster_dims[0],"
+    ],
+    [
+      153,
+      "            metadata.cluster_dims[1],"
+    ],
+    [
+      154,
+      "            metadata.cluster_dims[2],"
+    ],
+    [
+      158,
+      "        import triton.language.extra.musa as musa"
+    ],
+    [
+      170,
+      "        from triton.language.extra.musa import libdevice"
+    ],
+    [
+      171,
+      "        return {\"triton.language.extra.libdevice\": libdevice}"
+    ],
+    [
+      177,
+      "    def make_ttir(mod, metadata, opt):"
+    ],
+    [
+      193,
+      "    def make_ttgir(mod, metadata, opt, capability, warp_size):"
+    ],
+    [
+      241,
+      "        metadata[\"uses_sqmma\"] = _module_uses_sqmma(mod)"
+    ],
+    [
+      242,
+      "        # metadata[\"cluster_dims\"] = (cluster_info.clusterDimX, cluster_info.clusterDimY, cluster_info.clusterDimZ)"
+    ],
+    [
+      246,
+      "    def make_llir(src, metadata, options, capability):"
+    ],
+    [
+      250,
+      "            metadata[\"num_warps\"] *= num_warp_groups"
+    ],
+    [
+      259,
+      "        passes.ttgpuir.add_allocate_shared_memory(pm)"
+    ],
+    [
+      288,
+      "        # Get some metadata"
+    ],
+    [
+      289,
+      "        metadata[\"shared\"] = src.get_int_attr(\"triton_gpu.shared\")"
+    ],
+    [
+      305,
+      "        #   -mtgpu-alloc-shared-memory-from-zero don't reserve shared memory"
+    ],
+    [
+      313,
+      "                \"-mtgpu-alloc-shared-memory-from-zero=1\","
+    ],
+    [
+      346,
+      "        except FileNotFoundError:"
+    ],
+    [
+      347,
+      "            print(f\"error: {file_path} does not exist, replace ir failed\")"
+    ],
+    [
+      348,
+      "        except PermissionError:"
+    ],
+    [
+      349,
+      "            print(f\"error: no permission to read {file_path}, replace ir failed\")"
+    ],
+    [
+      351,
+      "            print(f\"error: failed to read {file_path}: {e}, replace ir failed\")"
+    ],
+    [
+      362,
+      "    def make_mubin(src, metadata, opt, capability):"
+    ],
+    [
+      368,
+      "        uses_sqmma = bool(metadata.get(\"uses_sqmma\"))"
+    ],
+    [
+      376,
+      "        metadata[\"name\"] = get_kernel_name(ret[0], pattern=\".globl\")"
+    ],
+    [
+      380,
+      "        stages[\"ttir\"] = lambda src, metadata: self.make_ttir(src, metadata, options)"
+    ],
+    [
+      381,
+      "        stages[\"ttgir\"] = lambda src, metadata: self.make_ttgir(src, metadata, options, self.capability, self.warp_size)"
+    ],
+    [
+      382,
+      "        stages[\"llir\"] = lambda src, metadata: self.make_llir(src, metadata, options, self.capability)"
+    ],
+    [
+      383,
+      "        stages[\"mubin\"] = lambda src, metadata: self.make_mubin(src, metadata, options, self.capability)"
+    ]
+  ],
+  "triton/backends/mtgpu/driver.c": [
+    [
+      14,
+      "  const char *prefix = \"Triton Error [MUSA]: \";"
+    ],
+    [
+      16,
+      "  muGetErrorString(code, &str);"
+    ],
+    [
+      17,
+      "  char err[1024] = {0};"
+    ],
+    [
+      18,
+      "  strcat(err, prefix);"
+    ],
+    [
+      19,
+      "  strcat(err, str);"
+    ],
+    [
+      22,
+      "  PyErr_SetString(PyExc_RuntimeError, err);"
+    ],
+    [
+      63,
+      "  int max_shared_mem;"
+    ],
+    [
+      70,
+      "  MUSA_CHECK_AND_RETURN_NULL(muDeviceGetAttribute("
+    ],
+    [
+      71,
+      "      &max_shared_mem, MU_DEVICE_ATTRIBUTE_MAX_SHARED_MEMORY_PER_BLOCK_OPTIN,"
+    ],
+    [
+      73,
+      "  MUSA_CHECK_AND_RETURN_NULL(muDeviceGetAttribute("
+    ],
+    [
+      75,
+      "  MUSA_CHECK_AND_RETURN_NULL(muDeviceGetAttribute("
+    ],
+    [
+      78,
+      "      muDeviceGetAttribute(&warp_size, MU_DEVICE_ATTRIBUTE_WARP_SIZE, device));"
+    ],
+    [
+      79,
+      "  MUSA_CHECK_AND_RETURN_NULL(muDeviceGetAttribute("
+    ],
+    [
+      81,
+      "  MUSA_CHECK_AND_RETURN_NULL(muDeviceGetAttribute("
+    ],
+    [
+      83,
+      "  MUSA_CHECK_AND_RETURN_NULL(muDeviceGetAttribute("
+    ],
+    [
+      86,
+      "  return Py_BuildValue(\"{s:i, s:i, s:i, s:i, s:i, s:i, s:i}\", \"max_shared_mem\","
+    ],
+    [
+      87,
+      "                       max_shared_mem, \"max_num_regs\", max_num_regs,"
+    ],
+    [
+      98,
+      "  int shared;"
+    ],
+    [
+      100,
+      "  if (!PyArg_ParseTuple(args, \"ss#ii\", &name, &data, &data_size, &shared,"
+    ],
+    [
+      125,
+      "      muFuncGetAttribute(&n_regs, MU_FUNC_ATTRIBUTE_NUM_REGS, fun));"
+    ],
+    [
+      127,
+      "      muFuncGetAttribute(&n_spills, MU_FUNC_ATTRIBUTE_LOCAL_SIZE_BYTES, fun));"
+    ],
+    [
+      129,
+      "  // set dynamic shared memory if necessary"
+    ],
+    [
+      130,
+      "  int shared_optin;"
+    ],
+    [
+      131,
+      "  MUSA_CHECK_AND_RETURN_NULL_ALLOW_THREADS(muDeviceGetAttribute("
+    ],
+    [
+      132,
+      "      &shared_optin, MU_DEVICE_ATTRIBUTE_MAX_SHARED_MEMORY_PER_BLOCK_OPTIN,"
+    ],
+    [
+      135,
+      "  // if (shared > 73728 && shared_optin > 73728) {"
+    ],
+    [
+      137,
+      "  //   //     muFuncSetCacheConfig(fun, MU_FUNC_CACHE_PREFER_SHARED));"
+    ],
+    [
+      138,
+      "  //   int shared_total, shared_static;"
+    ],
+    [
+      139,
+      "  //   MUSA_CHECK_AND_RETURN_NULL_ALLOW_THREADS(muDeviceGetAttribute("
+    ],
+    [
+      140,
+      "  //       &shared_total, MU_DEVICE_ATTRIBUTE_MAX_SHARED_MEMORY_PER_MULTIPROCESSOR,"
+    ],
+    [
+      142,
+      "  //   MUSA_CHECK_AND_RETURN_NULL_ALLOW_THREADS(muFuncGetAttribute("
+    ],
+    [
+      143,
+      "  //       &shared_static, MU_FUNC_ATTRIBUTE_SHARED_SIZE_BYTES, fun));"
+    ],
+    [
+      145,
+      "  //       muFuncSetAttribute(fun, MU_FUNC_ATTRIBUTE_MAX_DYNAMIC_SHARED_SIZE_BYTES,"
+    ],
+    [
+      146,
+      "  //                          shared_optin - shared_static));"
+    ],
+    [
+      150,
+      "  if (PyErr_Occurred()) {"
+    ],
+    [
+      158,
+      "//     int *numClusters, MUfunction func, const MUlaunchConfig *config);"
+    ],
+    [
+      170,
+      "//     /* Open the shared library */                                              \\"
+    ],
+    [
+      173,
+      "//       PyErr_SetString(PyExc_RuntimeError, \"Failed to open libmusa.so.1\");      \\"
+    ],
+    [
+      176,
+      "//     /* Clear any existing error */                                             \\"
+    ],
+    [
+      177,
+      "//     dlerror();                                                                 \\"
+    ],
+    [
+      179,
+      "//     /* Check for errors */                                                     \\"
+    ],
+    [
+      180,
+      "//     const char *err = dlerror();                                               \\"
+    ],
+    [
+      181,
+      "//     if (err) {                                                                 \\"
+    ],
+    [
+      182,
+      "//       PyErr_SetString(PyExc_RuntimeError,                                      \\"
+    ],
+    [
+      199,
+      "//   int shared = 0;"
+    ],
+    [
+      202,
+      "//   if (!PyArg_ParseTuple(args, \"Kiiii\", &func, &shared, &clusterDimX,"
+    ],
+    [
+      210,
+      "//   MUSA_CHECK_AND_RETURN_NULL_ALLOW_THREADS(muFuncSetAttribute("
+    ],
+    [
+      211,
+      "//       func, MU_FUNC_ATTRIBUTE_MAX_DYNAMIC_SHARED_SIZE_BYTES, shared));"
+    ],
+    [
+      214,
+      "//   MUlaunchAttribute launchAttr[1];"
+    ],
+    [
+      215,
+      "//   launchAttr[0].id = MU_LAUNCH_ATTRIBUTE_CLUSTER_DIMENSION;"
+    ],
+    [
+      216,
+      "//   launchAttr[0].value.clusterDim.x = clusterDimX;"
+    ],
+    [
+      217,
+      "//   launchAttr[0].value.clusterDim.y = clusterDimY;"
+    ],
+    [
+      218,
+      "//   launchAttr[0].value.clusterDim.z = clusterDimZ;"
+    ],
+    [
+      219,
+      "//   MUlaunchConfig config;"
+    ],
+    [
+      226,
+      "//   config.sharedMemBytes = shared;"
+    ],
+    [
+      229,
+      "//   config.attrs = launchAttr;"
+    ],
+    [
+      236,
+      "//   MUSA_CHECK_AND_RETURN_NULL_ALLOW_THREADS(muFuncSetAttribute("
+    ],
+    [
+      250,
+      "//     PyErr_SetString(PyExc_ValueError, \"fifo size must be non-negative\");"
+    ],
+    [
+      311,
+      "    PyErr_SetString(PyExc_ValueError, \"elementSize must be 1, 2, or 4\");"
+    ],
+    [
+      351,
+      "    PyErr_SetString(PyExc_ValueError, \"elementSize must be 1, 2, or 4\");"
+    ],
+    [
+      390,
+      "    PyErr_SetString(PyExc_ValueError, \"elementSize must be 1, 2, or 4\");"
+    ],
+    [
+      415,
+      "    //  call; in \" \"particular it's an error to change this value after"
+    ],
+    [
+      416,
+      "    //  launching any kernel \" \"that calls printf().\"},"
+    ]
+  ],
+  "triton/backends/mtgpu/driver.py": [
+    [
+      46,
+      "            raise RuntimeError(\"Failed to find C compiler. Please specify via CC environment variable.\")"
+    ],
+    [
+      58,
+      "    cc_cmd = [cc, src, \"-O3\", f\"-I{mu_include_dir}\", f\"-I{py_include_dir}\", f\"-I{srcdir}\", \"-shared\", \"-fPIC\", f\"-L{musa_lib_dir}\", \"-lmusa\", \"-o\", so]"
+    ],
+    [
+      68,
+      "    raise RuntimeError(f\"Failed to compile stub for {name}. Source file and compile cmd backup to {dst}\")"
+    ],
+    [
+      71,
+      "    extra_compile_args = []"
+    ],
+    [
+      75,
+      "    # extra arguments"
+    ],
+    [
+      76,
+      "    extra_link_args = []"
+    ],
+    [
+      83,
+      "        extra_compile_args=extra_compile_args + ['-O3'],"
+    ],
+    [
+      84,
+      "        extra_link_args=extra_link_args,"
+    ],
+    [
+      147,
+      "# Launcher"
+    ],
+    [
+      174,
+      "def make_launcher(constants, signature, ids, warp_size):"
+    ],
+    [
+      179,
+      "    def _extracted_type(ty):"
+    ],
+    [
+      203,
+      "    args_format = ''.join([format_of(_extracted_type(ty)) for ty in signature.values()])"
+    ],
+    [
+      229,
+      "      const char* prefix = \"Triton Error [MUSA]: \";"
+    ],
+    [
+      231,
+      "      muGetErrorString(code, &str);"
+    ],
+    [
+      232,
+      "      char err[1024] = {{0}};"
+    ],
+    [
+      233,
+      "      strcat(err, prefix);"
+    ],
+    [
+      234,
+      "      strcat(err, str);"
+    ],
+    [
+      237,
+      "      PyErr_SetString(PyExc_RuntimeError, err);"
+    ],
+    [
+      244,
+      "typedef MUresult (*muLaunchKernelEx_t)(const MUlaunchConfig* config, MUfunction f, void** kernelParams, void** extra);"
+    ],
+    [
+      246,
+      "static muLaunchKernelEx_t getLaunchKernelExHandle() {{"
+    ],
+    [
+      247,
+      "  // Open the shared library"
+    ],
+    [
+      250,
+      "    PyErr_SetString(PyExc_RuntimeError, \"Failed to open libmusa.so\");"
+    ],
+    [
+      253,
+      "  // Clear any existing error"
+    ],
+    [
+      254,
+      "  dlerror();"
+    ],
+    [
+      255,
+      "  muLaunchKernelEx_t muLaunchKernelExHandle = (muLaunchKernelEx_t)dlsym(handle, \"muLaunchKernelEx\");"
+    ],
+    [
+      256,
+      "  // Check for errors"
+    ],
+    [
+      257,
+      "  const char *dlsym_error = dlerror();"
+    ],
+    [
+      258,
+      "  if (dlsym_error) {{"
+    ],
+    [
+      259,
+      "    PyErr_SetString(PyExc_RuntimeError, \"Failed to retrieve muLaunchKernelEx from libmusa.so\");"
+    ],
+    [
+      262,
+      "  return muLaunchKernelExHandle;"
+    ],
+    [
+      265,
+      "static void _launch(int gridX, int gridY, int gridZ, int num_warps, int num_ctas, int clusterDimX, int clusterDimY, int clusterDimZ, int shared_memory, MUstream stream, MUfunction function{', ' + arg_decls if len(arg_decls) > 0 else ''}) {{"
+    ],
+    [
+      269,
+      "      MUSA_CHECK(muLaunchKernel(function, gridX, gridY, gridZ, {warp_size}*num_warps, 1, 1, shared_memory, stream, params, 0));"
+    ],
+    [
+      271,
+      "      MUlaunchAttribute launchAttr[2];"
+    ],
+    [
+      272,
+      "      launchAttr[0].id = MU_LAUNCH_ATTRIBUTE_CLUSTER_DIMENSION;"
+    ],
+    [
+      273,
+      "      launchAttr[0].value.clusterDim.x = clusterDimX;"
+    ],
+    [
+      274,
+      "      launchAttr[0].value.clusterDim.y = clusterDimY;"
+    ],
+    [
+      275,
+      "      launchAttr[0].value.clusterDim.z = clusterDimZ;"
+    ],
+    [
+      276,
+      "      launchAttr[1].id = MU_LAUNCH_ATTRIBUTE_CLUSTER_SCHEDULING_POLICY_PREFERENCE;"
+    ],
+    [
+      277,
+      "      launchAttr[1].value.clusterSchedulingPolicyPreference = MU_CLUSTER_SCHEDULING_POLICY_SPREAD;"
+    ],
+    [
+      278,
+      "      MUlaunchConfig config;"
+    ],
+    [
+      285,
+      "      config.sharedMemBytes = shared_memory;"
+    ],
+    [
+      287,
+      "      config.attrs = launchAttr;"
+    ],
+    [
+      289,
+      "      static muLaunchKernelEx_t muLaunchKernelExHandle = NULL;"
+    ],
+    [
+      290,
+      "      if (muLaunchKernelExHandle == NULL) {{"
+    ],
+    [
+      291,
+      "        muLaunchKernelExHandle = getLaunchKernelExHandle();"
+    ],
+    [
+      293,
+      "      MUSA_CHECK(muLaunchKernelExHandle(&config, function, params, 0));"
+    ],
+    [
+      322,
+      "      PyErr_SetString(PyExc_TypeError, \"data_ptr method of Pointer object must return 64-bit int\");"
+    ],
+    [
+      330,
+      "    int status = muPointerGetAttribute(&dev_ptr, MU_POINTER_ATTRIBUTE_DEVICE_POINTER, ptr_info.dev_ptr);"
+    ],
+    [
+      332,
+      "        PyErr_Format(PyExc_ValueError,"
+    ],
+    [
+      336,
+      "        MUSA_CHECK(MUresult(status));  // Catch any other musa API errors"
+    ],
+    [
+      343,
+      "  PyErr_SetString(PyExc_TypeError, \"Pointer argument must be either uint64 or have data_ptr method\");"
+    ],
+    [
+      362,
+      "    PyErr_SetString(PyExc_SystemError, \"getTmaDesc() requires 64-bit compilation\");"
+    ],
+    [
+      368,
+      "    PyErr_SetString(PyExc_TypeError, \"tma_desc_cpu_ptr() method does not exist\");"
+    ],
+    [
+      375,
+      "    PyErr_SetString(PyExc_SystemError, \"Internal Python error!\");"
+    ],
+    [
+      382,
+      "    PyErr_SetString(PyExc_SystemError, \"Internal Python error!\");"
+    ],
+    [
+      387,
+      "    PyErr_SetString(PyExc_TypeError, \"tma_desc_cpu_ptr() must return 64-bit int\");"
+    ],
+    [
+      395,
+      "    PyErr_SetString(PyExc_ValueError, \"received NULL ptr from tma_desc_cpu_ptr()\");"
+    ],
+    [
+      399,
+      "    PyErr_SetString(PyExc_ValueError, \"tma_desc_cpu_ptr() must be 64-byte aligned\");"
+    ],
+    [
+      406,
+      "static PyObject* launch(PyObject* self, PyObject* args) {{"
+    ],
+    [
+      407,
+      "  // ensure musa context is valid before calling any MUSA APIs, e.g. before getPointer calls muPointerGetAttributes"
+    ],
+    [
+      413,
+      "  PyObject *launch_enter_hook = NULL;"
+    ],
+    [
+      414,
+      "  PyObject *launch_exit_hook = NULL;"
+    ],
+    [
+      415,
+      "  PyObject *kernel_metadata = NULL;"
+    ],
+    [
+      416,
+      "  PyObject *launch_metadata = NULL;"
+    ],
+    [
+      417,
+      "  {' '.join([f\"{_extracted_type(ty)} _arg{i}; \" for i, ty in signature.items()])}"
+    ],
+    [
+      419,
+      "                                           &kernel_metadata, &launch_metadata,"
+    ],
+    [
+      420,
+      "                                           &launch_enter_hook, &launch_exit_hook {args_list})) {{"
+    ],
+    [
+      424,
+      "  int num_warps, num_ctas, shared_memory, clusterDimX, clusterDimY, clusterDimZ;"
+    ],
+    [
+      425,
+      "  if (!PyArg_ParseTuple(kernel_metadata, \\\"iiiiii\\\", &num_warps, &num_ctas, &shared_memory, &clusterDimX, &clusterDimY, &clusterDimZ)) {{"
+    ],
+    [
+      426,
+      "    PyErr_SetString(PyExc_TypeError, \"kernel_metadata must be a tuple\");"
+    ],
+    [
+      430,
+      "  // extract launch metadata"
+    ],
+    [
+      431,
+      "  if (launch_enter_hook != Py_None){{"
+    ],
+    [
+      432,
+      "    PyObject* args = Py_BuildValue(\"(O)\", launch_metadata);"
+    ],
+    [
+      433,
+      "    PyObject* ret = PyObject_CallObject(launch_enter_hook, args);"
+    ],
+    [
+      443,
+      "  _launch(gridX, gridY, gridZ, num_warps, num_ctas, clusterDimX, clusterDimY, clusterDimZ, shared_memory, (MUstream)_stream, (MUfunction)_function{', ' + ', '.join(internal_args_list) if len(internal_args_list) > 0 else ''});"
+    ],
+    [
+      446,
+      "  if (PyErr_Occurred()) {{"
+    ],
+    [
+      450,
+      "  if(launch_exit_hook != Py_None){{"
+    ],
+    [
+      451,
+      "    PyObject* args = Py_BuildValue(\"(O)\", launch_metadata);"
+    ],
+    [
+      452,
+      "    PyObject* ret = PyObject_CallObject(launch_exit_hook, args);"
+    ],
+    [
+      465,
+      "  {{\"launch\", launch, METH_VARARGS, \"Entry point for all kernels with this signature\"}},"
+    ],
+    [
+      471,
+      "  \\\"__triton_launcher\\\","
+    ],
+    [
+      477,
+      "PyMODINIT_FUNC PyInit___triton_launcher(void) {{"
+    ],
+    [
+      489,
+      "class MusaLauncher(object):"
+    ],
+    [
+      491,
+      "    def __init__(self, src, metadata):"
+    ],
+    [
+      497,
+      "        src = make_launcher(constants, signature, ids, metadata.target.warp_size)"
+    ],
+    [
+      498,
+      "        mod = compile_module_from_src(src, \"__triton_launcher\")"
+    ],
+    [
+      499,
+      "        self.launch = mod.launch"
+    ],
+    [
+      502,
+      "        self.launch(*args, **kwargs)"
+    ],
+    [
+      510,
+      "        self.launcher_cls = MusaLauncher"
+    ],
+    [
+      554,
+      "        except ImportError:"
+    ]
+  ],
+  "triton/backends/mtgpu/musa_testing.py": []
+}

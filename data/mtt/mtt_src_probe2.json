@@ -1,0 +1,11 @@
+{
+  "scanned": {},
+  "hits": [
+    "triton/backends/mtgpu/musa_testing.py",
+    "triton/backends/mtgpu/__pycache__/musa_testing.cpython-310.pyc",
+    "triton/language/extra/musa/__init__.py",
+    "triton/language/extra/musa/libdevice.py",
+    "triton/language/extra/musa/__pycache__/__init__.cpython-310.pyc",
+    "triton/language/extra/musa/__pycache__/libdevice.cpython-310.pyc"
+  ]
+}

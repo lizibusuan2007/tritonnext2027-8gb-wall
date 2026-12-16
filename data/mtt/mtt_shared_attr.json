@@ -1,0 +1,4 @@
+{
+  "stdout": "PER_BLOCK              = 73728   (rc=0)\nPER_BLOCK_OPTIN        = 73728   (rc=0)\nPER_MULTIPROCESSOR     = 73728   (rc=0)\nWARP_SIZE              = 128   (rc=0)\n",
+  "stderr": ""
+}
