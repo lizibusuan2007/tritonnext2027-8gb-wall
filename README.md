@@ -154,3 +154,16 @@ page) rather than a commit hash.
 ## License
 
 Code: MIT (`LICENSE`). Data and figures: CC BY 4.0 (`LICENSE-data`).
+
+## Third vendor: MTT S4000 (v1.5.0)
+
+`data/mtt/` holds the MTT S4000 session: `sweep_mtt.jsonl` (369 configurations) and the
+probe records (`mtt_required.json`, `mtt_rounding.json`, `mtt_fp32.json`,
+`mtt_attn_required.json`, `mtt_attn_binding.json`, `mtt_ladder.json`, `mtt_limit_reach*.json`,
+`mtt_reach_73728.json`, `mtt_why.json`, `mtt_props.json`, `mtt_ir_shared.json`,
+`mtt_shared_attr.json`). `code/mtt_probes/` holds the scripts, and `environment-mtt.txt`
+pins the driver, MUSA, torch_musa and Triton versions.
+
+The device reports 73,728 B of shared memory per block at every level, but
+`muFuncSetAttribute(MAX_DYNAMIC_SHARED_SIZE_BYTES, x)` accepts only up to 73,472 B;
+the 256 B difference is what prevents a kernel compiled at the reported limit from launching.
