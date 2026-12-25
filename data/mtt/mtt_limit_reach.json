@@ -1,0 +1,74 @@
+[
+  {
+    "BM": 256,
+    "BN": 32,
+    "BK": 64,
+    "dtype": "fp32",
+    "a": 65536,
+    "b": 8192,
+    "sum": 73728,
+    "two_max": 131072,
+    "status": "ERR",
+    "required": null
+  },
+  {
+    "BM": 512,
+    "BN": 32,
+    "BK": 32,
+    "dtype": "fp32",
+    "a": 65536,
+    "b": 4096,
+    "sum": 69632,
+    "two_max": 131072,
+    "status": "ERR",
+    "required": null
+  },
+  {
+    "BM": 512,
+    "BN": 64,
+    "BK": 64,
+    "dtype": "fp32",
+    "a": 131072,
+    "b": 16384,
+    "sum": 147456,
+    "two_max": 262144,
+    "status": "OOR",
+    "required": 147456
+  },
+  {
+    "BM": 256,
+    "BN": 64,
+    "BK": 32,
+    "dtype": "fp32",
+    "a": 32768,
+    "b": 8192,
+    "sum": 40960,
+    "two_max": 65536,
+    "status": "ok",
+    "required": null
+  },
+  {
+    "BM": 256,
+    "BN": 32,
+    "BK": 64,
+    "dtype": "bf16",
+    "a": 32768,
+    "b": 4096,
+    "sum": 36864,
+    "two_max": 65536,
+    "status": "ok",
+    "required": null
+  },
+  {
+    "BM": 512,
+    "BN": 64,
+    "BK": 64,
+    "dtype": "bf16",
+    "a": 65536,
+    "b": 8192,
+    "sum": 73728,
+    "two_max": 131072,
+    "status": "OOR",
+    "required": 131072
+  }
+]

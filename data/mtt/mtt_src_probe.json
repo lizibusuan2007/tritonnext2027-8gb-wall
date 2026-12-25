@@ -1,0 +1,205 @@
+{
+  "files": {
+    "torch_musa/_dynamo/backend/musagraphs.py": [
+      [
+        264,
+        "    Attributes:"
+      ]
+    ],
+    "torch_musa/_inductor/musagraph_trees.py": [
+      [
+        229,
+        "        # We need a strong reference so that we can still access its attributes upon cleanup."
+      ],
+      [
+        952,
+        "        # reference to the shared memory pool for the entire musa graphs tree"
+      ],
+      [
+        1000,
+        "        self.preserved_aliased_inputs: InputList[bool] = [False] * len(inputs)"
+      ],
+      [
+        1567,
+        "                        self.preserved_aliased_inputs[idx] = True"
+      ]
+    ],
+    "torch_musa/_inductor/musagraph_utils.py": [
+      [
+        356,
+        "    Attributes:"
+      ]
+    ],
+    "torch_musa/core/musa.py": [
+      [
+        1,
+        "\"\"\"musa related functions and attributes\"\"\""
+      ],
+      [
+        17,
+        "        raise AttributeError(\"Unknown attribute \" + name)"
+      ],
+      [
+        22,
+        "        raise AttributeError(\"Unknown attribute \" + name)"
+      ]
+    ],
+    "torch_musa/share/generated_cuda_compatible/include/c10/musa/impl/musa_cmake_macros.h": [
+      [
+        6,
+        "#define C10_MUSA_BUILD_SHARED_LIBS"
+      ]
+    ],
+    "torch_musa/share/generated_cuda_compatible/include/torch/csrc/inductor/static_musa_launcher.h": [
+      [
+        7,
+        "bool StaticCudaLauncher_init(PyObject* module);"
+      ]
+    ],
+    "torch_musa/share/generated_cuda_compatible/include/torch/csrc/inductor/aoti_torch/generated/c_shim_musa.h": [
+      [
+        22,
+        "AOTI_TORCH_EXPORT AOTITorchError aoti_torch_musa__efficient_attention_backward(AtenTensorHandle grad_out_, AtenTensorHandle query, AtenTensorHandle key, AtenTensorHandle value, AtenTensorHandle* bias, AtenTensorHandle out, AtenTensorHandle* cu_seqlens_q, AtenTensorHandle* cu_seqlens_k, int64_t max_seqlen_q, int64_t max_seqlen_k, AtenTensorHandle logsumexp, double dropout_p, AtenTensorHandle philox_seed, AtenTensorHandle philox_offset, int64_t custom_mask_type, int32_t bias_requires_grad, double* scale, int64_t* num_splits_key, int64_t* window_size, int32_t shared_storage_dqdkdv, AtenTensorHandle* ret0, AtenTensorHandle* ret1, AtenTensorHandle* ret2, AtenTensorHandle* ret3);"
+      ]
+    ],
+    "torch_musa/share/generated_cuda_compatible/include/torch/csrc/inductor/static_launcher/musa.h": [
+      [
+        7,
+        "bool StaticCudaLauncher_init(PyObject* module);"
+      ]
+    ],
+    "torch_musa/share/generated_cuda_compatible/include/torch/csrc/jit/tensorexpr/musa_codegen.h": [
+      [
+        69,
+        "// statements blocks which should execute with less reach than the launch"
+      ],
+      [
+        137,
+        "  // Returns true if the current execution scope is equivalent to the launch"
+      ]
+    ],
+    "torch_musa/utils/musa_converter.py": [
+      [
+        34,
+        "def string2cst_attribute(attr: str) -> cst.Attribute:"
+      ],
+      [
+        35,
+        "    \"\"\"cast str to libcst.Attribute\"\"\""
+      ],
+      [
+        41,
+        "            return cst.Attribute("
+      ],
+      [
+        45,
+        "        return cst.Attribute("
+      ],
+      [
+        53,
+        "    \"MAPPING_RULES\", [\"NameAndCommentAndSimpleString\", \"ImportFrom\", \"Attribute\"]"
+      ],
+      [
+        63,
+        "        string2cst_attribute(\"torch.utils.cpp_extension\"): string2cst_attribute("
+      ],
+      [
+        67,
+        "    # Attribute node only modified in `ImportFrom` or `Import` scope"
+      ],
+      [
+        68,
+        "    Attribute={"
+      ],
+      [
+        69,
+        "        string2cst_attribute(\"torch.musa\"): string2cst_name(\"torch_musa\"),"
+      ],
+      [
+        70,
+        "        string2cst_attribute(\"torch.cuda\"): string2cst_name(\"torch_musa\"),"
+      ],
+      [
+        144,
+        "    def leave_Attribute("
+      ],
+      [
+        145,
+        "        self, original_node: cst.Attribute, updated_node: cst.Attribute"
+      ],
+      [
+        146,
+        "    ) -> cst.Attribute:"
+      ],
+      [
+        148,
+        "        Attribute shrinking, i.e., torch.musa ---> torch_musa"
+      ],
+      [
+        154,
+        "            rules = getattr(MAPPING_RULES, \"Attribute\")"
+      ],
+      [
+        182,
+        "        \"--launch_path\","
+      ],
+      [
+        185,
+        "        help=\"launch file path of training/inference scripts, \""
+      ],
+      [
+        208,
+        "        self.launch_file_path = args.launch_path"
+      ],
+      [
+        209,
+        "        if args.launch_path is None:"
+      ],
+      [
+        211,
+        "                \"the file path of launch script was not provided, you can also add \""
+      ],
+      [
+        285,
+        "    def add_torch_musa_into_launch_script(self, file: str) -> None:"
+      ],
+      [
+        311,
+        "        if self.launch_file_path:"
+      ],
+      [
+        312,
+        "            self.add_torch_musa_into_launch_script(self.launch_file_path)"
+      ]
+    ],
+    "torch_musa/utils/musa_extension.py": [
+      [
+        36,
+        "    SHARED_FLAG,"
+      ],
+      [
+        776,
+        "        # Get the original shared library name. For Python 3, this name will be"
+      ],
+      [
+        781,
+        "        # component. This makes building shared libraries with setuptools that"
+      ],
+      [
+        1012,
+        "    ldflags = ([] if is_standalone else [SHARED_FLAG]) + extra_ldflags"
+      ]
+    ],
+    "vllm/platforms/musa.py": [
+      [
+        54,
+        "    # every tl.* attribute in a kernel, including constexpr-disabled USE_TD"
+      ],
+      [
+        393,
+        "                \"memory shared across ALL processes by default (limit can \""
+      ]
+    ]
+  },
+  "mthreads_gmi": "Timestamp                                         :  Wed Dec 16 14:40:25 2026\nDriver Version                                    :  5.2.0-server\nAttached GPUs                                     :  1\n\nGPU0 00000000:1a:00.0                             \n    Product Name                                  :  MTT S4000\n    Product Brand                                 :  MTT\n    GPU UUID                                      :  5aa0f505-849a-e35c-3bfd-ba4e44d7ce9a\n    Serial Number                                 :  MY1VE50243P00035\n    DeviceType                                    :  Physical\n    MPC Capable                                   :  YES\n    MTBios Version                                :  3.3.9\n    PCI                                           \n        Bus                                       :  0x1A\n        Device                                    :  0x00\n        Domain                                    :  0x0000\n        Vendor ID                                 :  0x1ED5\n        Device ID                                 :  0x0327\n        Bus ID                                    :  00000000:1a:00.0\n        Subsystem Vendor ID                       :  0x1ED5\n        Subsystem Device ID                       :  0x0327\n        Slot ID(Name)                             :  6(PEEB Slot 6)\n        GPU Link Info                             \n            PCIe Generation                       \n                Max                               :  5\n                Current                           :  5\n            Link Width                            \n                Max                               :  16x\n                Current                           :  16x\n    FB Memory Spec                                \n        Type                                      :  GDDR6\n        Vendor                                    :  Samsung\n        Speed                                     :  16000Mbps\n        Transfer Rates                            :  16000MT/s\n        Bandwidth                                 :  768GBps\n        Bus Width                                 :  384bits\n    FB Memory Usage                               \n        Total                                     :  49152MiB\n        Used                                      :  0MiB\n        Free                                      :  49152MiB\n    Display Interface                             \n        Interface 0 Type                          :  DP\n        Interface 0 Max Resolution                :  7680x4320@60.0Hz\n        Interface 1 Type                          :  DP\n        Interface 1 Max Resolution                :  7680x4320@60.0Hz\n        Interface 2 Type                          :  DP\n        Interface 2 Max Resolution                :  3840x2160@60.0Hz\n        Interface 3 Type                          :  DP\n        Interface 3 Max Resolution                :  3840x2160@60.0Hz\n    Utilization                                   \n        Gpu                                       :  0%\n        Memory                                    :  0%\n        Encoder                                   :  0%\n        Decoder                                   :  0%\n    Temperature                                   \n        GPU Current Temp                          :  48C\n    Power Readings                                \n        Power Draw                                :  231.08W\n        Current Power Limit                       :  N/A\n        Requested Power Limit                     :  N/A\n        Default Power Limit                       :  N/A\n        Min Power Limit                           :  N/A\n        Max Power Limit                           :  N/A\n    Fan                                           \n        Channel                                   :  3\n        Speed                                     \n            Fan0                                  :  100%\n            Fan1                                  :  100%\n            Fan2                                 "
+}

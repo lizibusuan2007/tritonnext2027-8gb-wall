@@ -1,0 +1,344 @@
+[
+ {
+  "id": "S01",
+  "BM": 32,
+  "BN": 32,
+  "BK": 256,
+  "acc_bytes": 4096,
+  "operand_bytes": 65536,
+  "predicted": "ok"
+ },
+ {
+  "id": "S02",
+  "BM": 32,
+  "BN": 128,
+  "BK": 64,
+  "acc_bytes": 16384,
+  "operand_bytes": 40960,
+  "predicted": "ok"
+ },
+ {
+  "id": "S03",
+  "BM": 32,
+  "BN": 128,
+  "BK": 128,
+  "acc_bytes": 16384,
+  "operand_bytes": 81920,
+  "predicted": "ok"
+ },
+ {
+  "id": "S04",
+  "BM": 32,
+  "BN": 128,
+  "BK": 256,
+  "acc_bytes": 16384,
+  "operand_bytes": 163840,
+  "predicted": "ok"
+ },
+ {
+  "id": "S05",
+  "BM": 32,
+  "BN": 128,
+  "BK": 512,
+  "acc_bytes": 16384,
+  "operand_bytes": 327680,
+  "predicted": "ok"
+ },
+ {
+  "id": "S06",
+  "BM": 32,
+  "BN": 512,
+  "BK": 128,
+  "acc_bytes": 65536,
+  "operand_bytes": 278528,
+  "predicted": "ok"
+ },
+ {
+  "id": "S07",
+  "BM": 32,
+  "BN": 512,
+  "BK": 256,
+  "acc_bytes": 65536,
+  "operand_bytes": 557056,
+  "predicted": "reject"
+ },
+ {
+  "id": "S08",
+  "BM": 32,
+  "BN": 512,
+  "BK": 512,
+  "acc_bytes": 65536,
+  "operand_bytes": 1114112,
+  "predicted": "reject"
+ },
+ {
+  "id": "S09",
+  "BM": 64,
+  "BN": 32,
+  "BK": 256,
+  "acc_bytes": 8192,
+  "operand_bytes": 98304,
+  "predicted": "ok"
+ },
+ {
+  "id": "S10",
+  "BM": 64,
+  "BN": 64,
+  "BK": 256,
+  "acc_bytes": 16384,
+  "operand_bytes": 131072,
+  "predicted": "ok"
+ },
+ {
+  "id": "S11",
+  "BM": 64,
+  "BN": 128,
+  "BK": 32,
+  "acc_bytes": 32768,
+  "operand_bytes": 24576,
+  "predicted": "ok"
+ },
+ {
+  "id": "S12",
+  "BM": 64,
+  "BN": 256,
+  "BK": 32,
+  "acc_bytes": 65536,
+  "operand_bytes": 40960,
+  "predicted": "ok"
+ },
+ {
+  "id": "S13",
+  "BM": 64,
+  "BN": 256,
+  "BK": 64,
+  "acc_bytes": 65536,
+  "operand_bytes": 81920,
+  "predicted": "ok"
+ },
+ {
+  "id": "S14",
+  "BM": 64,
+  "BN": 256,
+  "BK": 128,
+  "acc_bytes": 65536,
+  "operand_bytes": 163840,
+  "predicted": "ok"
+ },
+ {
+  "id": "S15",
+  "BM": 64,
+  "BN": 512,
+  "BK": 256,
+  "acc_bytes": 131072,
+  "operand_bytes": 589824,
+  "predicted": "reject"
+ },
+ {
+  "id": "S16",
+  "BM": 64,
+  "BN": 512,
+  "BK": 512,
+  "acc_bytes": 131072,
+  "operand_bytes": 1179648,
+  "predicted": "reject"
+ },
+ {
+  "id": "S17",
+  "BM": 128,
+  "BN": 32,
+  "BK": 256,
+  "acc_bytes": 16384,
+  "operand_bytes": 163840,
+  "predicted": "ok"
+ },
+ {
+  "id": "S18",
+  "BM": 128,
+  "BN": 512,
+  "BK": 32,
+  "acc_bytes": 262144,
+  "operand_bytes": 81920,
+  "predicted": "reject"
+ },
+ {
+  "id": "S19",
+  "BM": 128,
+  "BN": 512,
+  "BK": 64,
+  "acc_bytes": 262144,
+  "operand_bytes": 163840,
+  "predicted": "reject"
+ },
+ {
+  "id": "S20",
+  "BM": 128,
+  "BN": 512,
+  "BK": 128,
+  "acc_bytes": 262144,
+  "operand_bytes": 327680,
+  "predicted": "reject"
+ },
+ {
+  "id": "S21",
+  "BM": 128,
+  "BN": 512,
+  "BK": 256,
+  "acc_bytes": 262144,
+  "operand_bytes": 655360,
+  "predicted": "reject"
+ },
+ {
+  "id": "S22",
+  "BM": 128,
+  "BN": 512,
+  "BK": 512,
+  "acc_bytes": 262144,
+  "operand_bytes": 1310720,
+  "predicted": "reject"
+ },
+ {
+  "id": "S23",
+  "BM": 256,
+  "BN": 512,
+  "BK": 256,
+  "acc_bytes": 524288,
+  "operand_bytes": 786432,
+  "predicted": "reject"
+ },
+ {
+  "id": "S24",
+  "BM": 512,
+  "BN": 32,
+  "BK": 32,
+  "acc_bytes": 65536,
+  "operand_bytes": 69632,
+  "predicted": "ok"
+ },
+ {
+  "id": "S25",
+  "BM": 512,
+  "BN": 32,
+  "BK": 128,
+  "acc_bytes": 65536,
+  "operand_bytes": 278528,
+  "predicted": "ok"
+ },
+ {
+  "id": "S26",
+  "BM": 512,
+  "BN": 32,
+  "BK": 256,
+  "acc_bytes": 65536,
+  "operand_bytes": 557056,
+  "predicted": "reject"
+ },
+ {
+  "id": "S27",
+  "BM": 512,
+  "BN": 32,
+  "BK": 512,
+  "acc_bytes": 65536,
+  "operand_bytes": 1114112,
+  "predicted": "reject"
+ },
+ {
+  "id": "S28",
+  "BM": 512,
+  "BN": 64,
+  "BK": 128,
+  "acc_bytes": 131072,
+  "operand_bytes": 294912,
+  "predicted": "ok"
+ },
+ {
+  "id": "S29",
+  "BM": 512,
+  "BN": 64,
+  "BK": 256,
+  "acc_bytes": 131072,
+  "operand_bytes": 589824,
+  "predicted": "reject"
+ },
+ {
+  "id": "S30",
+  "BM": 512,
+  "BN": 64,
+  "BK": 512,
+  "acc_bytes": 131072,
+  "operand_bytes": 1179648,
+  "predicted": "reject"
+ },
+ {
+  "id": "S31",
+  "BM": 512,
+  "BN": 128,
+  "BK": 64,
+  "acc_bytes": 262144,
+  "operand_bytes": 163840,
+  "predicted": "reject"
+ },
+ {
+  "id": "S32",
+  "BM": 512,
+  "BN": 128,
+  "BK": 128,
+  "acc_bytes": 262144,
+  "operand_bytes": 327680,
+  "predicted": "reject"
+ },
+ {
+  "id": "S33",
+  "BM": 512,
+  "BN": 128,
+  "BK": 256,
+  "acc_bytes": 262144,
+  "operand_bytes": 655360,
+  "predicted": "reject"
+ },
+ {
+  "id": "S34",
+  "BM": 512,
+  "BN": 128,
+  "BK": 512,
+  "acc_bytes": 262144,
+  "operand_bytes": 1310720,
+  "predicted": "reject"
+ },
+ {
+  "id": "S35",
+  "BM": 512,
+  "BN": 256,
+  "BK": 32,
+  "acc_bytes": 524288,
+  "operand_bytes": 98304,
+  "predicted": "reject"
+ },
+ {
+  "id": "S36",
+  "BM": 512,
+  "BN": 256,
+  "BK": 64,
+  "acc_bytes": 524288,
+  "operand_bytes": 196608,
+  "predicted": "reject"
+ },
+ {
+  "id": "S37",
+  "BM": 512,
+  "BN": 512,
+  "BK": 32,
+  "acc_bytes": 1048576,
+  "operand_bytes": 131072,
+  "predicted": "reject"
+ },
+ {
+  "id": "S38",
+  "BM": 512,
+  "BN": 512,
+  "BK": 512,
+  "acc_bytes": 1048576,
+  "operand_bytes": 2097152,
+  "predicted": "reject"
+ }
+]

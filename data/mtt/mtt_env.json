@@ -1,0 +1,18 @@
+{
+  "python": "3.10.12",
+  "platform": "Linux-5.15.0-105-generic-x86_64-with-glibc2.35",
+  "pip_list": "torch                                    2.11.0.post1\ntorch_musa                               2.11.0.post1\ntorchsde                                 0.2.6\ntriton                                   3.2.0\nvllm                                     0.29.1.dev0+g98dff2a.d20260924.musa /data/feihu/vllm-musa-029\nvllm-omni                                0.29.0rc2.dev2+g143c5b8c3.musa",
+  "nvidia_smi": "no nvidia-smi",
+  "mthreads_gpu_info": "/usr/bin/mthreads-gmi\nWed Dec 16 13:40:59 2026\n---------------------------------------------------------------------\n    mthreads-gmi:2.4.2           Driver Version:5.2.0-server\n---------------------------------------------------------------------\nID   Name                 |PCIe                |%GPU  Mem             \n     Device Type   Perf   |Pcie Lane Width     |Temp  MPC Capable     \n                                               |      ECC Mode        \n+-------------------------------------------------------------------+\n0    MTT S4000            |00000000:1a:00.0    |0%    0MiB(49152MiB)\n     Physical      N/A    |16x(16x)            |49C   YES             \n                                               |      N/A             \n---------------------------------------------------------------------\n\n---------------------------------------------------------------------\nProcesses:\nID   PID           Process name                           GPU Memory\n                                                               Usage\n+-------------------------------------------------------------------+\n   No running processes found\n---------------------------------------------------------------------",
+  "triton": "3.2.0",
+  "triton_available": true,
+  "torch": "2.11.0.post1",
+  "has_cuda": true,
+  "device": {
+    "name": "MTT S4000",
+    "gib": 47.9
+  },
+  "torch_musa": "2.11.0.post1+b431668",
+  "small_kernel": "ok",
+  "oof": "OutOfResources: out of resource: shared memory, Required: 262144, Hardware limit: 73728. Reducing block sizes or `num_stages` may help."
+}

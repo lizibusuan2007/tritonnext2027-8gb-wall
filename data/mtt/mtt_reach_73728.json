@@ -1,0 +1,38 @@
+[
+  {
+    "BM": 1024,
+    "BN": 128,
+    "BK": 16,
+    "sum": 73728,
+    "status": "ERR",
+    "required": null,
+    "err": "Triton Error [MUSA]: invalid argument"
+  },
+  {
+    "BM": 128,
+    "BN": 1024,
+    "BK": 16,
+    "sum": 73728,
+    "status": "ERR",
+    "required": null,
+    "err": "Triton Error [MUSA]: invalid argument"
+  },
+  {
+    "BM": 512,
+    "BN": 128,
+    "BK": 16,
+    "sum": 40960,
+    "status": "ok",
+    "required": null,
+    "err": ""
+  },
+  {
+    "BM": 1024,
+    "BN": 64,
+    "BK": 16,
+    "sum": 69632,
+    "status": "ok",
+    "required": null,
+    "err": ""
+  }
+]

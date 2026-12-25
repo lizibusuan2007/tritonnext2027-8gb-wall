@@ -1,0 +1,38 @@
+{
+  "256x32x64": {
+    "shape": "256x32x64",
+    "n_regs": null,
+    "n_spills": null,
+    "n_max_threads": null,
+    "shared": 73728,
+    "num_warps": 8,
+    "asm_keys": [
+      "ttir",
+      "ttgir",
+      "llir",
+      "mubin"
+    ],
+    "asm_ttir_hits": 0,
+    "asm_ttgir_hits": 5,
+    "asm_llir_hits": 11,
+    "bin_mubin_len": 31160
+  },
+  "1024x64x16": {
+    "shape": "1024x64x16",
+    "n_regs": null,
+    "n_spills": null,
+    "n_max_threads": null,
+    "shared": 69632,
+    "num_warps": 8,
+    "asm_keys": [
+      "ttir",
+      "ttgir",
+      "llir",
+      "mubin"
+    ],
+    "asm_ttir_hits": 0,
+    "asm_ttgir_hits": 5,
+    "asm_llir_hits": 16,
+    "bin_mubin_len": 52536
+  }
+}

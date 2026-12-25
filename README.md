@@ -1,195 +1,94 @@
-# Three Walls and a Silent Cliff
+# Compiler-Reported On-Chip Budgets Predict the Feasibility of Four Triton Kernel Templates Across Three Vendors
 
-**What really limits Triton kernels on an 8 GB consumer laptop GPU.**
+Artifact for the IEEE CAL submission and the TritonNext 2027 Poster 15,
+*Three Walls and a Silent Cliff*.
 
-Artifact for the TritonNext 2027 poster submission.
+**Author:** Yichen Li, Liaoning Police College — ORCID [0009-0008-0854-0147](https://orcid.org/0009-0008-0854-0147)  
+**Concept DOI:** [10.5281/zenodo.24745887](https://doi.org/10.5281/zenodo.24745887)  
+**Code:** <https://github.com/lizibusuan2007/tritonnext2027-8gb-wall>
 
-**DOI:** [10.5281/zenodo.24745887](https://doi.org/10.5281/zenodo.24745887) (concept DOI — always resolves to the latest version)
+## Release state
 
-Everything in this repository is measured on one machine — an RTX 5070 Laptop GPU with 7.96 GiB usable memory —
-and every number in the poster is reproducible from these scripts.
+- `v1.6.0` (commit `59d1b39`, 17 Dec 2026) is the data snapshot cited by the submitted CAL manuscript and the submission manifest.
+- The current `main` is the **reconciled release**: it keeps the later v1.4.0 corrections (A100 record, feasible-region evidence, corrected bandwidth numbers), merges the v1.5/v1.6 MTT and second-Ascend-session records, and fixes documentation that lagged behind the data. It is tagged `v1.6.1` (25 Dec 2026).
+- `SHA256SUMS` covers every tracked file except itself. Run `sha256sum -c SHA256SUMS` from the repository root.
+- The A100 script `code/a100_prediction_test.py` was not in the v1.6.0 snapshot; it was restored on `main` from the v1.4.0 line and is also supplied separately with the submission.
 
-> Yichen Li, Liaoning Police College — ORCID [0009-0008-0854-0147](https://orcid.org/0009-0008-0854-0147)
+The predictive claim is the **on-chip budget**. Device-memory behavior and the bandwidth cliff are measured context from the poster; they are not part of the closed-form feasibility rule and the final CAL Letter does not model them.
 
----
+## What is claimed
 
-## The three findings
-
-| # | Barrier | Location | Failure mode | Predictable? |
-|---|---|---|---|---|
-| **W1** | On-chip shared memory | **101,376 B (99 KiB)** | compile-time `OutOfResources` | **byte-exactly, 42/42** |
-| **W2** | Nominal VRAM | 7.96 GiB | *not a wall under WSL2* | 14 GiB held before OOM |
-| **W3** | Silent bandwidth cliff | begins when free memory hits zero | **no error, 10–30× slower** | measurable only |
-
-### W1 — feasibility is one line of arithmetic
-
-For every kernel family the shared-memory footprint follows from the kernel body:
-
-```
-GEMM       SMEM = (BLOCK_M*BLOCK_K + BLOCK_K*BLOCK_N) * dtype_bytes * (num_stages - 1)
-Attention  SMEM = BLOCK_M*D*2 + 2 * BLOCK_N*D*2 * (num_stages - 1)
-```
-
-Against Triton's own reported requirement, these match **42 of 42** rejected
-configurations with a mean error of **0.0 bytes**. Replacing `(num_stages - 1)` with
-`num_stages` matches 0 of 33 and overestimates by 45,428 B on average — the `-1`
-is Triton's real buffer count, not a fitted constant.
-
-Boundary, measured: largest feasible GEMM configuration 96 KiB, smallest rejected
-120 KiB, hardware limit 99 KiB.
-
-### W2 / W3 — the wall you cannot see
-
-No configuration in the sweep exhausted global memory (peak 768 MiB). Pushing
-further, the device accepts allocations past its nominal capacity — **14 GiB held on a
-7.96 GiB device**. The cost is not an error but a collapse in bandwidth:
-
-| memory held | copy bandwidth |
+| Setting | Evidence |
 |---|---|
-| 2–6 GiB | 302–327 GB/s |
-| **7 GiB** (free = 0) | **32.8 GB/s** |
-| 8–13 GiB | 11.6–26.5 GB/s |
+| RTX 5070 Laptop, sm_120 | 369 configurations: 54 elementwise, 18 reduction, 237 GEMM, 60 attention. 327 compiled and ran; 42 were refused; none ran out of device memory. |
+| GEMM + attention closed forms (NVIDIA) | 297 in-scope configurations = 255 that ran + 42 rejected. The forms reproduce the compiler-reported requirement byte for byte for all 42 rejections and make no classification error on the 297 cases. |
+| Lower-bound caveat | Among 84 compiled configurations with recorded shared-memory allocations, 69 equal the prediction and 15 exceed it (largest gap 20,480 B). This is an empirical criterion, not a theorem; the form is a lower bound in the feasible region. |
+| A100-PCIE-40GB, sm_80 | Changing only the budget (101,376 B -> 166,912 B) predicted all 14 held-out laptop-refused configurations; six then compiled and ran. |
+| Ascend 910B4 | Three budgets: 131,072 B accumulator (cc), 524,288 B operand circular buffer (cbuf), 196,608 B unified buffer (ub); fixed two-deep operand ring. 25 held-out + 38 sweep = 63 pre-registered temporal-validation GEMM predictions, all in agreement. This is not an independent out-of-sample claim; an earlier Ascend session (33 shapes + 8 held-out) is not counted because its raw log and 33-shape list were lost. |
+| MTT S4000 | 369 sweep configurations all compile, including the 42 refused on the laptop. 16-bit GEMM is 2*max(a,b); fp32 GEMM is a+b (seven tiles measured); 16-bit attention is 4*BM*max(BN,D); fp32 attention is untested. At the boundary, the compiler reports 73,728 B, but `muFuncSetAttribute` accepts at most 73,472 B; eight distinct fp32 tiles that require exactly 73,728 B compile and then fail at launch. The largest requirement observed to run is 69,632 B. |
+
+Not claimed: necessity of the rule in general, an Ascend attention model, or an fp32-attention model. Elementwise 2–4-input forms cost 4 B per input array per element (8, 12, 16 B per element); a one-input copy is bounded by 6 B per element and its store term is not resolved. For softmax the reported 196,640 B = 6*32,768 + 32: the 32 B offset is a single-boundary calibration constant, not a derived structural constant.
+
+## Two other walls (poster context only)
+
+In a separate oversubscription probe the WSL2 device held up to 14 GiB on a 7.96 GiB GPU. With zero free memory, copy bandwidth falls from about 301–303 GB/s to 11.6–17.4 GB/s (17–26× slower) before an OOM at 14 GiB; no error is raised in the slow zone. These observations motivate the poster's "silent cliff"; they are not used by the feasibility rule or by the CAL model.
+
+| memory held | copy bandwidth (GB/s) |
+|---|---:|
+| 2–5 GiB | 300.9–303.2 |
+| 6 GiB | 176.3 |
+| 7 GiB (free = 0) | 15.0 |
+| 8–13 GiB | 11.6–17.4 |
 | 14 GiB | OOM |
-
-At no point is an error raised. The failure surfaces as *"this kernel is slow"*.
-
----
-
-### Bandwidth calibers
-
-Three different quantities appear in this artifact and they are not interchangeable.
-
-| figure | what it measures |
-|---|---|
-| 345 GB/s | 3-stream vector add, L2-flushed, 256 MiB buffers |
-| 302-327 GB/s | copy (read + write), device-resident |
-| 11-33 GB/s | the same copy once free memory has reached zero |
-
-All are achieved figures. We do not report a share of the vendor's rated bandwidth.
 
 ## Repository layout
 
-```
-code/       measurement and analysis scripts (see table below)
-data/       raw measurement records, one JSON object per line
-figures/    poster figures, generated by code/plot.py
-results/    saved console output for reviewers who prefer not to run anything
-```
-
-| script | what it does |
-|---|---|
-| `calibrate.py` | device ceilings: bandwidth, bf16/fp32 TFLOPS, L2, smem |
-| `bandwidth_curve.py` | bandwidth vs. problem size, with GPU clock logging |
-| `e1_probe.py` | six-level capability probe; writes the compatibility matrix row |
-| `sweep.py` | 369-configuration sweep over four kernel families |
-| `verify_formula.py` | checks the closed forms against Triton's reported bytes |
-| `global_wall.py` | where 8 GiB actually binds (large GEMM, MLP-shaped activations) |
-| `probe_oversub.py` | the silent cliff: bandwidth vs. memory held |
-| `e3_autotune.py` | Triton autotuner vs. measured oracle |
-| `analyze.py` | turns `sweep.jsonl` into summary tables |
-| `plot.py` | regenerates every figure |
-| `tier_bench.py` | same kernels across CUDA 12.8 / 13.0 tiers |
-| `make_pdf.py` | builds the 3-page supplement |
-| `ascend_probe.py` | the same procedure on an Ascend 910B4 (CANN 8.3, triton-ascend 3.2.0) |
-| `ascend_round2..10.py` | the rounds that falsified six intermediate hypotheses; see `data/ascend_final.md` |
-| `probe_limit_bisect.py` | recovers a device's budget from compile success/failure alone (8 compiles, 1%) |
-| `make_fig2_dot.py` | regenerates Fig. 2 (the dot plot, not the earlier bar chart) |
-| `make_qr.py` | the DOI QR code on the poster |
-
-### A second vendor
-
-`data/ascend_final.md` records a full repetition of the procedure on Huawei Ascend 910B4.
-The short version: the *method* travels, the *coefficients* do not. That toolchain reports
-three budgets rather than one — 131,072 B for the fp32 accumulator tile (`cc overflow`),
-524,288 B for operand staging (`cbuf overflow`), 196,608 B for kernels without a `tl.dot`
-(`ub overflow`) — and the GEMM footprint needs an extra term the GPU model does not have:
-
-```
-fits  <=>  BM*BN*4 <= 131,072 B   and   2*(BM*BK + BK*BN)*elem_bytes <= 524,288 B
+```text
+code/            NVIDIA sweep and analysis; code/mtt_probes/ for MTT
+data/            raw JSON/JSONL records: NVIDIA, A100, ascend2/, mtt/
+data/feasible_region.jsonl   84-row allocation check (69 exact, 15 lower)
+figures/         print-resolution figures
+results/         saved console outputs
+tritonnext2027_supplement.pdf  artifact supplement
+environment.txt, environment-mtt.txt
 ```
 
-33 measured shapes followed with no exception, and 8 configurations predicted before being
-compiled all held. Kernels containing no `tl.dot` were bounded only by the 196,608 B unified
-buffer, which is the edge of the model rather than a fault in it.
+Key entry points: `code/sweep.py`, `code/verify_formula.py`,
+`code/feasible_region_check.py`, `code/a100_prediction_test.py`,
+`data/ascend2/ascend2_probe.py`, `code/mtt_probes/02_sweep.py`,
+`code/mtt_probes/05_replay42.py`, and `code/mtt_probes/08_deep.py`.
+The detailed command list and number-to-record map are in
+`cal2027/supplement_manifest.md` in the submission package.
 
-`data/ascend_final.md` also lists the six hypotheses that measurement falsified — including
-two of ours that looked obvious at the time.
+## Reproducing (NVIDIA sweep)
 
-`data/` fields worth knowing: `status` is one of `ok`, `OOR` (out of resources),
-`OOM`, `ERR`; `wall_s` is the wall-clock spent on that configuration, including the
-compile that failed; `peak_mib` is PyTorch's peak allocated memory during the call.
-
----
-
-## Reproducing
-
-Tested on: Ubuntu 26.04 on WSL2, Python 3.14.4, PyTorch 2.11.0+cu128, Triton 3.6.0,
-driver 610.47, RTX 5070 Laptop GPU (sm_120).
+Tested on WSL2 Ubuntu 26.04, Python 3.14.4, PyTorch 2.11.0+cu128,
+Triton 3.6.0, RTX 5070 Laptop GPU (sm_120).
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install torch --index-url https://download.pytorch.org/whl/cu128
 pip install triton numpy matplotlib reportlab pymupdf
 
-# system dependency the error message does not mention:
-sudo apt install -y python3-dev          # Triton compiles a C helper on first run
-
-python code/calibrate.py                 # ~1 min, sets the reference numbers
-python code/e1_probe.py --label "mine"   # ~15 s, capability matrix row
-python code/sweep.py --out data/sweep.jsonl   # ~2 min, 369 configurations
+python code/calibrate.py
+python code/e1_probe.py --label "mine"
+python code/sweep.py --out data/sweep.jsonl
 python code/verify_formula.py data/sweep.jsonl
 python code/plot.py data/sweep.jsonl figures
 ```
 
-Expected, on hardware of this class: 327 feasible / 42 out-of-resource / 0 OOM
-across 369 configurations; `verify_formula.py` reporting 42/42 exact.
+Expected: 327 feasible / 42 out-of-resource / 0 OOM over 369 configurations;
+`verify_formula.py` reports 42/42 exact. Raw records are append-only JSONL.
+Timings use `do_bench` medians with L2 flushing; absolute paths were sanitized
+(`<home>`), never measured values.
 
-### Two calibration traps
+## Citing and license
 
-Both were hit during this work and both silently produce wrong numbers:
+See `CITATION.cff`. Cite the concept DOI rather than a commit hash. Code is MIT
+(`LICENSE`); data and figures are CC BY 4.0 (`LICENSE-data`).
 
-1. **L2 residency.** Without an L2 flush, a 16 MB softmax embedded in a 32 MiB L2
-   reports **1149 GB/s** — 3× the physical bandwidth. `triton.testing.do_bench`
-   flushes; hand-rolled timing does not.
-2. **Cold clock.** A laptop GPU starts near 1552 MHz and settles at 2317–2520 MHz.
-   Calibrating before warming up gives a baseline 15% too low, which inflates every
-   subsequent ratio. Bandwidth here is reported as 325–345 GB/s for that reason.
+## Data notes that matter
 
----
-
-## Data notes
-
-Records are append-only JSONL. Memory figures come from
-`torch.cuda.max_memory_allocated()`; timings use `do_bench` medians with L2 flushing.
-Absolute paths in `e1_matrix.jsonl` were replaced with `<home>` before release; no
-measured value was altered.
-
-## Verifying this release
-
-`SHA256SUMS` covers every tracked file except itself (37 entries). From the
-repository root:
-
-```bash
-sha256sum -c SHA256SUMS          # add --quiet for only failures
-```
-
-A mismatch means a file changed after release. The archive uploaded to Zenodo
-carries its own checksum, published on the Zenodo record page; the git commit hash
-is a second, independent witness.
-
-Hashes of the files a reviewer is most likely to check:
-
-| file | SHA-256 |
-|---|---|
-| `data/sweep.jsonl` | `90e804e2925b2db50d86aed0253fa6ed60f6138680d58639db134b93ce8f7bab` |
-| `data/e1_matrix.jsonl` | `dd079ad5251387fc6a9296262574043c5c783b45ec351f9ca5398b4baeac29c8` |
-| `tritonnext2027_supplement.pdf` | `631c5da569bbf8c9f4dcb1785631efee43994452bb282240d4e568127a14d301` |
-
-## Citing
-
-See `CITATION.cff`. If you use the data, cite the Zenodo DOI (see the repository
-page) rather than a commit hash.
-
-## License
-
-Code: MIT (`LICENSE`). Data and figures: CC BY 4.0 (`LICENSE-data`).
+- The v1.6.0 **tag** is retained unchanged for the manuscript's citation record. This `main` includes the complementary v1.4.0 files and two evidence files (`data/feasible_region.jsonl`, `code/feasible_region_check.py`) that the submission manifest referenced but the tagged snapshot lacked; see `v1.6.1`.
+- `data/ascend_final.md` is the earlier Ascend session and is kept only as a historical record; it is not counted in the final validation. The pre-registered result is in `data/ascend2/RESULTS.md`.
+- Reported limits are compiler-reported bytes, not vendor datasheet values. The v1.6.0 and v1.6.1 tags have the same raw measurements; v1.6.1 only reconciles files and documentation.

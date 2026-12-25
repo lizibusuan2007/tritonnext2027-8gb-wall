@@ -1,0 +1,19 @@
+MTT S4000 session: environment record
+============================================================
+
+device            MTT S4000 (Moore Threads), 47.9 GiB, 56 SMs, warp size 128
+driver            MUSA driver 5.2.0-server; mthreads-gmi 2.4.2
+software          MUSA 5.2.0; torch 2.11.0.post1; torch_musa 2.11.0.post1+b431668;
+                  triton 3.2.0 (backend: triton/backends/mtgpu); python 3.10.12
+
+Reported shared-memory attributes (from the MUSA C API):
+  PER_BLOCK            = 73728
+  PER_BLOCK_OPTIN      = 73728
+  PER_MULTIPROCESSOR   = 73728
+  WARP_SIZE            = 128
+
+muFuncSetAttribute(MAX_DYNAMIC_SHARED_SIZE_BYTES, x):
+  accepts every x <= 73472, rejects 73728  ->  bi-sected ceiling 73472 = 73728 - 256
+
+mthreads-gmi -q (excerpt)
+------------------------------------------------------------

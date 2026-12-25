@@ -1,0 +1,82 @@
+[
+  {
+    "D": 64,
+    "BM": 128,
+    "BN": 128,
+    "s": 2,
+    "status": "ok",
+    "required": null,
+    "acc": 65536,
+    "staging": 65536
+  },
+  {
+    "D": 64,
+    "BM": 128,
+    "BN": 128,
+    "s": 4,
+    "status": "ok",
+    "required": null,
+    "acc": 65536,
+    "staging": 65536
+  },
+  {
+    "D": 64,
+    "BM": 128,
+    "BN": 64,
+    "s": 2,
+    "status": "ok",
+    "required": null,
+    "acc": 32768,
+    "staging": 32768
+  },
+  {
+    "D": 64,
+    "BM": 128,
+    "BN": 64,
+    "s": 4,
+    "status": "ok",
+    "required": null,
+    "acc": 32768,
+    "staging": 32768
+  },
+  {
+    "D": 128,
+    "BM": 128,
+    "BN": 128,
+    "s": 2,
+    "status": "ok",
+    "required": null,
+    "acc": 65536,
+    "staging": 131072
+  },
+  {
+    "D": 128,
+    "BM": 128,
+    "BN": 128,
+    "s": 4,
+    "status": "ok",
+    "required": null,
+    "acc": 65536,
+    "staging": 131072
+  },
+  {
+    "D": 128,
+    "BM": 128,
+    "BN": 64,
+    "s": 2,
+    "status": "ok",
+    "required": null,
+    "acc": 32768,
+    "staging": 65536
+  },
+  {
+    "D": 128,
+    "BM": 128,
+    "BN": 64,
+    "s": 4,
+    "status": "ok",
+    "required": null,
+    "acc": 32768,
+    "staging": 65536
+  }
+]

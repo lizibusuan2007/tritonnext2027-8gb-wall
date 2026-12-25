@@ -1,0 +1,284 @@
+{
+  "A": [
+    {
+      "BM": 256,
+      "BN": 32,
+      "BK": 64,
+      "shared": 73728,
+      "num_warps": 8,
+      "name": "_mm"
+    },
+    {
+      "BM": 512,
+      "BN": 64,
+      "BK": 32,
+      "shared": 73728,
+      "num_warps": 8,
+      "name": "_mm"
+    },
+    {
+      "BM": 1024,
+      "BN": 128,
+      "BK": 16,
+      "shared": 73728,
+      "num_warps": 8,
+      "name": "_mm"
+    }
+  ],
+  "B": [
+    {
+      "BM": 256,
+      "BN": 32,
+      "BK": 64,
+      "ns": 1,
+      "nw": 1,
+      "status": "ERR",
+      "required": null
+    },
+    {
+      "BM": 256,
+      "BN": 32,
+      "BK": 64,
+      "ns": 1,
+      "nw": 2,
+      "status": "ERR",
+      "required": null
+    },
+    {
+      "BM": 256,
+      "BN": 32,
+      "BK": 64,
+      "ns": 1,
+      "nw": 4,
+      "status": "ERR",
+      "required": null
+    },
+    {
+      "BM": 256,
+      "BN": 32,
+      "BK": 64,
+      "ns": 1,
+      "nw": 8,
+      "status": "ERR",
+      "required": null
+    },
+    {
+      "BM": 256,
+      "BN": 32,
+      "BK": 64,
+      "ns": 2,
+      "nw": 1,
+      "status": "ERR",
+      "required": null
+    },
+    {
+      "BM": 256,
+      "BN": 32,
+      "BK": 64,
+      "ns": 2,
+      "nw": 2,
+      "status": "ERR",
+      "required": null
+    },
+    {
+      "BM": 256,
+      "BN": 32,
+      "BK": 64,
+      "ns": 2,
+      "nw": 4,
+      "status": "ERR",
+      "required": null
+    },
+    {
+      "BM": 256,
+      "BN": 32,
+      "BK": 64,
+      "ns": 2,
+      "nw": 8,
+      "status": "ERR",
+      "required": null
+    },
+    {
+      "BM": 256,
+      "BN": 32,
+      "BK": 64,
+      "ns": 4,
+      "nw": 1,
+      "status": "ERR",
+      "required": null
+    },
+    {
+      "BM": 256,
+      "BN": 32,
+      "BK": 64,
+      "ns": 4,
+      "nw": 2,
+      "status": "ERR",
+      "required": null
+    },
+    {
+      "BM": 256,
+      "BN": 32,
+      "BK": 64,
+      "ns": 4,
+      "nw": 4,
+      "status": "ERR",
+      "required": null
+    },
+    {
+      "BM": 256,
+      "BN": 32,
+      "BK": 64,
+      "ns": 4,
+      "nw": 8,
+      "status": "ERR",
+      "required": null
+    },
+    {
+      "BM": 512,
+      "BN": 64,
+      "BK": 32,
+      "ns": 1,
+      "nw": 1,
+      "status": "ERR",
+      "required": null
+    },
+    {
+      "BM": 512,
+      "BN": 64,
+      "BK": 32,
+      "ns": 1,
+      "nw": 2,
+      "status": "ERR",
+      "required": null
+    },
+    {
+      "BM": 512,
+      "BN": 64,
+      "BK": 32,
+      "ns": 1,
+      "nw": 4,
+      "status": "ERR",
+      "required": null
+    },
+    {
+      "BM": 512,
+      "BN": 64,
+      "BK": 32,
+      "ns": 1,
+      "nw": 8,
+      "status": "ERR",
+      "required": null
+    },
+    {
+      "BM": 512,
+      "BN": 64,
+      "BK": 32,
+      "ns": 2,
+      "nw": 1,
+      "status": "ERR",
+      "required": null
+    },
+    {
+      "BM": 512,
+      "BN": 64,
+      "BK": 32,
+      "ns": 2,
+      "nw": 2,
+      "status": "ERR",
+      "required": null
+    },
+    {
+      "BM": 512,
+      "BN": 64,
+      "BK": 32,
+      "ns": 2,
+      "nw": 4,
+      "status": "ERR",
+      "required": null
+    },
+    {
+      "BM": 512,
+      "BN": 64,
+      "BK": 32,
+      "ns": 2,
+      "nw": 8,
+      "status": "ERR",
+      "required": null
+    },
+    {
+      "BM": 512,
+      "BN": 64,
+      "BK": 32,
+      "ns": 4,
+      "nw": 1,
+      "status": "ERR",
+      "required": null
+    },
+    {
+      "BM": 512,
+      "BN": 64,
+      "BK": 32,
+      "ns": 4,
+      "nw": 2,
+      "status": "ERR",
+      "required": null
+    },
+    {
+      "BM": 512,
+      "BN": 64,
+      "BK": 32,
+      "ns": 4,
+      "nw": 4,
+      "status": "ERR",
+      "required": null
+    },
+    {
+      "BM": 512,
+      "BN": 64,
+      "BK": 32,
+      "ns": 4,
+      "nw": 8,
+      "status": "ERR",
+      "required": null
+    }
+  ],
+  "C": [
+    {
+      "M": 256,
+      "status": "ERR",
+      "required": null,
+      "msg": "Triton Error [MUSA]: invalid argument"
+    },
+    {
+      "M": 512,
+      "status": "ERR",
+      "required": null,
+      "msg": "Triton Error [MUSA]: invalid argument"
+    },
+    {
+      "M": 2048,
+      "status": "ERR",
+      "required": null,
+      "msg": "Triton Error [MUSA]: invalid argument"
+    }
+  ],
+  "D": [
+    {
+      "BM": 32,
+      "BN": 32,
+      "D": 512,
+      "pred": 65536,
+      "status": "ok"
+    },
+    {
+      "BM": 64,
+      "BN": 64,
+      "D": 512,
+      "pred": 131072,
+      "status": "OOR",
+      "required": 131072,
+      "msg": "out of resource: shared memory, Required: 131072, Hardware limit: 73728. Reducing block sizes or `num_stages` may help."
+    }
+  ]
+}

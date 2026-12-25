@@ -1,0 +1,92 @@
+[
+  {
+    "sum": 81920,
+    "BM": 256,
+    "BN": 64,
+    "BK": 64,
+    "status": "OOR",
+    "required": 81920,
+    "err": "out of resource: shared memory, Required: 81920, Hardware limit: 73728. Reducing block sizes or `num_stages` may help."
+  },
+  {
+    "sum": 81920,
+    "BM": 512,
+    "BN": 128,
+    "BK": 32,
+    "status": "OOR",
+    "required": 81920,
+    "err": "out of resource: shared memory, Required: 81920, Hardware limit: 73728. Reducing block sizes or `num_stages` may help."
+  },
+  {
+    "sum": 81920,
+    "BM": 1024,
+    "BN": 256,
+    "BK": 16,
+    "status": "OOR",
+    "required": 81920,
+    "err": "out of resource: shared memory, Required: 81920, Hardware limit: 73728. Reducing block sizes or `num_stages` may help."
+  },
+  {
+    "sum": 81920,
+    "BM": 64,
+    "BN": 256,
+    "BK": 64,
+    "status": "OOR",
+    "required": 81920,
+    "err": "out of resource: shared memory, Required: 81920, Hardware limit: 73728. Reducing block sizes or `num_stages` may help."
+  },
+  {
+    "sum": 81920,
+    "BM": 128,
+    "BN": 512,
+    "BK": 32,
+    "status": "OOR",
+    "required": 81920,
+    "err": "out of resource: shared memory, Required: 81920, Hardware limit: 73728. Reducing block sizes or `num_stages` may help."
+  },
+  {
+    "sum": 98304,
+    "BM": 256,
+    "BN": 128,
+    "BK": 64,
+    "status": "OOR",
+    "required": 98304,
+    "err": "out of resource: shared memory, Required: 98304, Hardware limit: 73728. Reducing block sizes or `num_stages` may help."
+  },
+  {
+    "sum": 98304,
+    "BM": 512,
+    "BN": 256,
+    "BK": 32,
+    "status": "OOR",
+    "required": 98304,
+    "err": "out of resource: shared memory, Required: 98304, Hardware limit: 73728. Reducing block sizes or `num_stages` may help."
+  },
+  {
+    "sum": 98304,
+    "BM": 1024,
+    "BN": 512,
+    "BK": 16,
+    "status": "OOR",
+    "required": 98304,
+    "err": "out of resource: shared memory, Required: 98304, Hardware limit: 73728. Reducing block sizes or `num_stages` may help."
+  },
+  {
+    "sum": 98304,
+    "BM": 128,
+    "BN": 256,
+    "BK": 64,
+    "status": "OOR",
+    "required": 98304,
+    "err": "out of resource: shared memory, Required: 98304, Hardware limit: 73728. Reducing block sizes or `num_stages` may help."
+  },
+  {
+    "sum": 98304,
+    "BM": 256,
+    "BN": 512,
+    "BK": 32,
+    "status": "OOR",
+    "required": 98304,
+    "err": "out of resource: shared memory, Required: 98304, Hardware limit: 73728. Reducing block sizes or `num_stages` may help."
+  }
+]

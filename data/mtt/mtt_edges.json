@@ -1,0 +1,132 @@
+{
+  "device": "MTT S4000",
+  "A": [
+    {
+      "BM": 256,
+      "BN": 256,
+      "BK": 16,
+      "s": 2,
+      "staging": 16384,
+      "acc_if": 262144,
+      "pred": "ok",
+      "status": "ok",
+      "required": null,
+      "agree": true
+    },
+    {
+      "BM": 256,
+      "BN": 256,
+      "BK": 16,
+      "s": 8,
+      "staging": 16384,
+      "acc_if": 262144,
+      "pred": "ok",
+      "status": "ok",
+      "required": null,
+      "agree": true
+    },
+    {
+      "BM": 512,
+      "BN": 512,
+      "BK": 16,
+      "s": 2,
+      "staging": 32768,
+      "acc_if": 1048576,
+      "pred": "ok",
+      "status": "ok",
+      "required": null,
+      "agree": true
+    },
+    {
+      "BM": 256,
+      "BN": 64,
+      "BK": 16,
+      "s": 2,
+      "staging": 10240,
+      "acc_if": 65536,
+      "pred": "ok",
+      "status": "ok",
+      "required": null,
+      "agree": true
+    }
+  ],
+  "B": [
+    {
+      "dtype": "fp16",
+      "S": 2,
+      "base": 98304,
+      "pred_req": 131072,
+      "status": "OOR",
+      "required": 131072,
+      "err": "out of resource: shared memory, Required: 131072, Hardware limit: 73728. Reducing block sizes or `num_stages` may help."
+    },
+    {
+      "dtype": "bf16",
+      "S": 2,
+      "base": 98304,
+      "pred_req": 131072,
+      "status": "OOR",
+      "required": 131072,
+      "err": "out of resource: shared memory, Required: 131072, Hardware limit: 73728. Reducing block sizes or `num_stages` may help."
+    },
+    {
+      "dtype": "fp32",
+      "S": 4,
+      "base": 196608,
+      "pred_req": 262144,
+      "status": "OOR",
+      "required": 196608,
+      "err": "out of resource: shared memory, Required: 196608, Hardware limit: 73728. Reducing block sizes or `num_stages` may help."
+    }
+  ],
+  "C": [
+    {
+      "warps": 1,
+      "status": "ok",
+      "required": null,
+      "err": ""
+    },
+    {
+      "warps": 2,
+      "status": "ok",
+      "required": null,
+      "err": ""
+    },
+    {
+      "warps": 16,
+      "status": "ERR",
+      "required": null,
+      "err": "Triton Error [MUSA]: invalid argument"
+    },
+    {
+      "warps": 32,
+      "status": "ERR",
+      "required": null,
+      "err": "Triton Error [MUSA]: invalid argument"
+    }
+  ],
+  "D": [
+    {
+      "gib": 50,
+      "result": "failed",
+      "error": "MUSA out of memory. Tried to allocate 50.00 GiB. GPU 0 has a total capacity of 47.90 GiB of which 44.11 GiB is free. Of the allocated memory 0 bytes is allocated by PyTorch, and 0 bytes is reserved by"
+    },
+    {
+      "gib": 60,
+      "result": "failed",
+      "error": "MUSA out of memory. Tried to allocate 60.00 GiB. GPU 0 has a total capacity of 47.90 GiB of which 44.11 GiB is free. Of the allocated memory 0 bytes is allocated by PyTorch, and 0 bytes is reserved by"
+    }
+  ],
+  "E": [
+    {
+      "BLOCK": 32768,
+      "status": "ok",
+      "bytes_12": 393216
+    },
+    {
+      "BLOCK": 65536,
+      "status": "ok",
+      "bytes_12": 786432
+    }
+  ]
+}

@@ -1,24 +1,26 @@
 cff-version: 1.2.0
 message: "If you use this artifact, please cite it as below."
 type: software
-title: "Three Walls and a Silent Cliff: An Architecture-Independent Feasibility Model for Triton Kernel Configurations"
+title: "Compiler-Reported On-Chip Budgets Predict the Feasibility of Four Triton Kernel Templates Across Three Vendors"
 abstract: >-
-  Two closed forms derived from the kernel body predict Triton's shared-memory
-  requirement byte-exactly, with no fitted parameters: 42/42 rejections on
-  sm_120 (limit 101,376 B), and 14/14 held-out predictions on an A100 sm_80
-  (limit 166,912 B), where six configurations that sm_120 rejected compiled and
-  ran unchanged. The model's only device-specific input is the limit Triton
-  prints in its own error text. The artifact also documents a nominal VRAM limit
-  that WSL2 permits to be oversubscribed to 14 GiB on a 7.96 GiB device, and the
-  silent bandwidth collapse (345 to 11-33 GB/s) that follows once free memory
-  reaches zero, with no error raised.
+  Artifact for a cross-vendor study of Triton shared-memory feasibility on an
+  RTX 5070 Laptop, A100, Ascend 910B4 and MTT S4000. On the laptop, 369
+  configurations give 327 that compile and run and 42 out-of-resource refusals;
+  closed forms reproduce all 42 reported requirements byte for byte and make no
+  classification error among the 297 in-scope cases. The A100 budget alone gives
+  14/14 held-out predictions. On Ascend 910B4, 63 pre-registered temporal-
+  validation GEMM predictions agree with a three-budget criterion. On MTT S4000
+  all 369 configurations compile; the compiler reports 73,728 B but the launch
+  path accepts at most 73,472 B. Coverage is uneven: Ascend attention is not
+  modeled and fp32 attention is untested. The artifact also records separate
+  VRAM-oversubscription and bandwidth observations used in the poster context.
 authors:
   - family-names: "Li"
     given-names: "Yichen"
     orcid: "https://orcid.org/0009-0008-0854-0147"
     affiliation: "Liaoning Police College"
-version: 1.1.0
-date-released: "2026-12-02"
+version: 1.6.1
+date-released: "2026-12-25"
 doi: "10.5281/zenodo.24745887"
 repository-code: "https://github.com/lizibusuan2007/tritonnext2027-8gb-wall"
 license: MIT
@@ -26,10 +28,12 @@ keywords:
   - Triton
   - GPU kernels
   - shared memory
+  - compiler diagnostics
   - feasibility prediction
   - autotuning
   - Blackwell
   - Ampere
+  - Ascend
+  - MTT S4000
   - WSL2
-  - memory oversubscription
   - performance portability

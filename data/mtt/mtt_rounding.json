@@ -1,0 +1,65 @@
+[
+  {
+    "BM": 512,
+    "BN": 64,
+    "BK": 128,
+    "base": 147456,
+    "status": "OOR",
+    "required": 262144,
+    "limit": 73728
+  },
+  {
+    "BM": 64,
+    "BN": 512,
+    "BK": 128,
+    "base": 147456,
+    "status": "OOR",
+    "required": 262144,
+    "limit": 73728
+  },
+  {
+    "BM": 512,
+    "BN": 128,
+    "BK": 64,
+    "base": 81920,
+    "status": "OOR",
+    "required": 131072,
+    "limit": 73728
+  },
+  {
+    "BM": 256,
+    "BN": 256,
+    "BK": 64,
+    "base": 65536,
+    "status": "ok",
+    "required": null,
+    "limit": null
+  },
+  {
+    "BM": 512,
+    "BN": 64,
+    "BK": 64,
+    "base": 73728,
+    "status": "OOR",
+    "required": 131072,
+    "limit": 73728
+  },
+  {
+    "BM": 256,
+    "BN": 128,
+    "BK": 128,
+    "base": 98304,
+    "status": "OOR",
+    "required": 131072,
+    "limit": 73728
+  },
+  {
+    "BM": 1024,
+    "BN": 64,
+    "BK": 64,
+    "base": 139264,
+    "status": "OOR",
+    "required": 262144,
+    "limit": 73728
+  }
+]
